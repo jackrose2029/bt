@@ -13,12 +13,13 @@ There is nothing to build or install. To try it on your own computer, run `pytho
 
 ## What it does
 
-- **Library**: 4,650 items, ready to play. Click one, or add a whole set.
+- **Library**: 5,650 items, ready to play. Click one, or add a whole set.
   - 2,000 progressions: 500 each of Andalusian cadence, blues, bluegrass and jazz.
   - 500 more songs: 50 each of rock, pop, funk, soul and R&B, reggae and ska, country, metal, Latin, lo-fi and folk.
   - 2,000 guitar lessons: 500 each on scales, melodic patterns, intervals and chords. Each has a guitar that shows the notes, then your turn over the band.
   - 110 Christmas tracks and 40 Chopin demos.
-- **Studio**: write your own songs on a timeline. Sections run across, instruments down. Place chords in bars from a palette or by typing, switch instruments on and off in each section, draw a melody on a piano roll, and pick from 78 bands. Any library progression can be opened there and changed.
+- **Studio**: write your own songs on a timeline. Sections run across, instruments down. Place chords in bars from a palette or by typing, switch instruments on and off in each section, draw a melody on a piano roll, and pick from 79 bands. Any library progression can be opened there and changed.
+- **Drum loops**: 1,000 loops in 20 styles, from rock and funk to bossa, flamenco and waltz. Play them from the Library or, in the Studio, listen, drop one on any section, and change it step by step. The video shows the pattern as a step diagram that lights up as it plays. The same Drum pattern diagram can be added to any song with drums under Layout.
 - **Transpose**: one song or every song, by half steps or all into the same key. Library songs and lessons get fresh guitar shapes in the new key.
 - **Import** `.mid .midi .gp3 .gp4 .gp5 .gpx .gp`: single files, many files, a folder or a `.zip`. A Guitar Pro file and a MIDI file with the same name become one song.
 - **Your own recording as the soundtrack**: an MP3 with the same name is attached by itself, or add one under Sound. It is lined up with the notes, even when it plays at another tempo.
@@ -39,7 +40,7 @@ Use a current Chrome or Edge on a computer for the quickest exports. They can al
 - `js/styles.js`: every look is one row in a table (colours, typefaces, backdrop, chord ring, finish).
 - `js/panels.js`: the panels and the default layout.
 - `js/polish.js`: the sound effects and recipes.
-- `js/charts.js`: the progressions and songs. `js/lessons.js`: the lessons. `js/carols.js`: the Christmas tunes. `js/compose.js`: the band that plays them all. `js/studio.js`: the Studio.
+- `js/charts.js`: the progressions and songs. `js/lessons.js`: the lessons. `js/carols.js`: the Christmas tunes. `js/compose.js`: the band that plays them all. `js/studio.js`: the Studio. `js/loops.js`: the drum loops.
 - `examples/`: the Chopin demos and the open-source Christmas MIDI files.
 
 Thumbnails in `thumbs/` are pictures of the looks and do not update by themselves.

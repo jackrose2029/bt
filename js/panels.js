@@ -81,10 +81,22 @@ const DEGN = ['R', 'b2', '2', 'b3', '3', '4', 'b5', '5', 'b6', '6', 'b7', '7'];
 const KIT = [ // x, y, radius, kind, label, MIDI keys
   [.13, .33, .125, 'c', 'hi-hat', [42, 44, 46]], [.29, .17, .125, 'c', 'crash', [49]], [.71, .17, .125, 'c', 'crash 2', [57]], [.88, .36, .145, 'c', 'ride', [51, 59, 53]], [.50, .10, .075, 'c', 'splash', [55]], [.93, .10, .08, 'c', 'china', [52]],
   [.30, .62, .125, 'd', 'snare', [38, 40, 37]], [.42, .36, .095, 'd', 'high tom', [50, 48]], [.59, .36, .105, 'd', 'mid tom', [47, 45]], [.76, .68, .14, 'd', 'floor tom', [43, 41]], [.52, .74, .165, 'k', 'kick', [36, 35]]];
-const PERC = { 39: 'clap', 54: 'tambourine', 56: 'cowbell', 58: 'vibraslap', 60: 'high bongo', 61: 'low bongo', 62: 'muted conga', 63: 'high conga', 64: 'low conga', 65: 'high timbale', 66: 'low timbale', 67: 'high agogo', 68: 'low agogo', 69: 'cabasa', 70: 'maracas', 71: 'whistle', 72: 'long whistle', 73: 'guiro', 74: 'long guiro', 75: 'claves', 76: 'woodblock', 77: 'low block', 78: 'cuica', 79: 'open cuica', 80: 'triangle', 81: 'open triangle', 82: 'shaker', 83: 'jingle bell', 31: 'sticks', 33: 'click', 34: 'bell' };
+const PERC = { 39: 'clap', 54: 'tambourine', 56: 'cowbell', 58: 'vibraslap', 60: 'high bongo', 61: 'low bongo', 62: 'muted conga', 63: 'high conga', 64: 'low conga', 65: 'high timbale', 66: 'low timbale', 67: 'high agogo', 68: 'low agogo', 69: 'cabasa', 70: 'maracas', 71: 'whistle', 72: 'long whistle', 73: 'guiro', 74: 'long guiro', 75: 'claves', 76: 'woodblock', 77: 'low block', 78: 'cuica', 79: 'open cuica', 80: 'triangle', 81: 'open triangle', 82: 'shaker', 83: 'sleigh bells', 85: 'castanets', 31: 'sticks', 33: 'click', 34: 'bell' };
 const pieceOf = p => KIT.findIndex(k => k[5].includes(p));
 function drumLanes(tr) { return tr._lanes ??= (() => { const L = []; KIT.forEach((k, i) => { if (tr.notes.some(n => k[5].includes(n.p))) L.push({ name: k[4], has: k[5] }); }); for (const p of new Set(tr.notes.map(n => n.p))) if (pieceOf(p) < 0) L.push({ name: PERC[p] || 'perc ' + p, has: [p] }); return L; })(); }
 const ORDER = ['china', 'splash', 'crash 2', 'crash', 'ride', 'hi-hat', 'high tom', 'mid tom', 'snare', 'floor tom', 'kick'];
+
+// ---- the drum part of one bar on a step grid ----
+const STEP = { 35: 'kick', 36: 'kick', 37: 'rim', 38: 'snare', 40: 'snare', 42: 'closed hat', 44: 'foot hat', 46: 'open hat', 53: 'ride bell', 43: 'floor tom', 41: 'floor tom' }, SORD = ['china', 'splash', 'crash 2', 'crash', 'ride', 'ride bell', 'open hat', 'closed hat', 'foot hat'], SLOW = ['high tom', 'mid tom', 'snare', 'rim', 'floor tom', 'kick'];
+const stepName = p => STEP[p] || KIT[pieceOf(p)]?.[4] || PERC[p] || 'perc ' + p, stepRank = n => SORD.includes(n) ? SORD.indexOf(n) : SLOW.includes(n) ? 90 + SLOW.indexOf(n) : 50;
+function beatAt(s, b) {
+  const X = s._beat?.v === s._v ? s._beat : (s._beat = { v: s._v, bars: new Map(), tr: s.tracks.filter(t => t.kind === 'drums').sort((a, b) => b.notes.length - a.notes.length)[0] }), tr = X.tr, B = s.bars[b]; if (!tr?.notes.length || !B) return null;
+  const sc = s.loops ? B.section : 'all', A = s.loops ? s.sections[sc] : { bar0: 0, bar1: s.bars.length }; let R = (X.rows ??= {})[sc];
+  if (!R) { const inB = new Map(), top = new Map(), nb = A.bar1 - A.bar0; for (const n of tr.notes) { const i = after(s.bars, n.t + .03, q => q.t) - 1; if (i < A.bar0 || i >= A.bar1) continue; const k = stepName(n.p); (inB.get(k) || inB.set(k, new Set()).get(k)).add(i); top.set(k, Math.max(top.get(k) || 0, n.v)); } const L = [...inB].sort((p, q) => q[1].size - p[1].size), keep = L.filter(([, v], i) => i < 3 || v.size > Math.max(1, nb * .14)).slice(0, 10); R = X.rows[sc] = keep.map(p => [p[0], top.get(p[0])]).sort((p, q) => stepRank(p[0]) - stepRank(q[0]) || (p[0] < q[0] ? -1 : 1)); }
+  let r = X.bars.get(b); if (r) return r; const L = []; for (let j = after(tr.notes, B.t - .03, n => n.t); j < tr.notes.length && tr.notes[j].t < B.e - .03; j++) L.push(tr.notes[j]);
+  const beats = B.den === 8 && B.num % 3 === 0 && B.num > 3 ? B.num : B.num, T = B.den === 8 ? (B.num >= 12 ? [1, 2] : [2, 1]) : B.num > 5 ? [2, 4] : [4, 3, 6, 8]; let best = null; for (const k of T) { const n = beats * k, e = L.reduce((a, q) => { const u = (q.t - B.t) / (B.e - B.t) * n; return a + Math.abs(u - Math.round(u)) / k; }, 0) / Math.max(1, L.length); if (e < .035) { best = { n, e }; break; } if (!best || e < best.e * .7) best = { n, e }; }
+  const n = best.n, rows = R.map(([name, top]) => ({ name, top, v: new Float32Array(n) })); for (const q of L) { const i = Math.min(n - 1, Math.max(0, Math.round((q.t - B.t) / (B.e - B.t) * n))), w = rows.find(x => x.name === stepName(q.p)); if (w) w.v[i] = Math.max(w.v[i], q.v / w.top); } r = { n, beats, rows, k: n + rows.map(x => x.name).join() + rows.map(x => [...x.v].map(v => v ? v < .68 ? 'o' : 'x' : '.').join('')).join('/') }; X.bars.set(b, r); return r;
+}
 
 /** chord boxes: the grip for this chord and the ones after it */
 function boxes(g, W, H, S, C) {
@@ -118,7 +130,7 @@ export const PANELS = {
   },
   title: {
     name: 'Song title', w: 900, h: 85, at: 0, fixed: true, key: (S, C) => C.song._v + '|' + (C.album ? S.sec.i : ''),
-    draw(g, W, H, S, C) { const s = C.song, b = S.bar, p = []; p.push((keyName(s.key) + (s.key.minor ? ' minor' : '')), `${Math.round(b.bpm * 10) / 10} bpm` + (b.num === 4 && b.den === 4 ? '' : ` in ${b.num}/${b.den}`)); if (s.artist) p.push(s.artist); g.fillStyle = Y.accent; g.fillRect(0, 7, 6, 68); text(g, s.title, 24, 39, 42, Y.text, 'ui', 'l', false, W - 24); text(g, p.join(' · '), 25, 78, 29, Y.sec, 'monoB', 'l', false, W - 25); },
+    draw(g, W, H, S, C) { const s = C.song, b = S.bar, p = []; if (!s.only) p.push(keyName(s.key) + (s.key.minor ? ' minor' : '')); p.push( `${Math.round(b.bpm * 10) / 10} bpm` + (b.num === 4 && b.den === 4 ? '' : ` in ${b.num}/${b.den}`)); if (s.artist) p.push(s.artist); g.fillStyle = Y.accent; g.fillRect(0, 7, 6, 68); text(g, s.title, 24, 39, 42, Y.text, 'ui', 'l', false, W - 24); text(g, p.join(' · '), 25, 78, 29, Y.sec, 'monoB', 'l', false, W - 25); },
   },
   chart: {
     name: 'Chord chart', w: 900, h: 345, at: .6, key: (S, C) => [S.pre ? 'p' : S.i, C.song._v, S.sec.i, chartPage(S).k].join(),
@@ -211,6 +223,19 @@ export const PANELS = {
     },
     live(g, W, H, S, C, o) { const tr = this.who(C, o); if (!tr || S.pre) return; const [a] = this.page(S, C, W), n1 = this.per(W), bw = (W - 60) / n1, u = (S.t - S.bar.t) / (S.bar.e - S.bar.t), x = 52 + (S.bar.i - a) * bw + 22 + clamp(u) * (bw - 34); g.globalAlpha = .9; g.fillStyle = Y.accent; g.fillRect(x - 2, 62, 4, H - 68); g.globalAlpha = .12; g.fillRect(52 + (S.bar.i - a) * bw, 62, bw, H - 68); g.globalAlpha = 1; },
   },
+  beat: {
+    name: 'Drum pattern', w: 900, h: 230, at: 1.4, key: (S, C) => C.song._v + '|' + (beatAt(C.song, S.bar.i)?.k || '-') + '|' + (C.song.loops?.[S.sec.i] || ''),
+    geo(W, H, B) { const x0 = 176, top = 69, n = B.rows.length, rh = Math.min(64, (H - top - 2) / n), cw = (W - x0) / B.n; return { x0, top, rh, cw }; },
+    draw(g, W, H, S, C) {
+      const B = beatAt(C.song, S.bar.i), nm = C.song.only ? '' : C.song.loops?.[S.sec.i] || ''; tag(g, nm ? 'drum loop, ' + nm : 'drum pattern', 0, 22, Y.accent, W); if (!B || !B.rows.length) { text(g, B ? 'No drums here' : 'No drums in this song', 0, 80, 30, Y.sec, 'ui'); return; }
+      const G = this.geo(W, H, B), per = B.n / B.beats; for (let i = 0; i < B.n; i++) { const q = i % per, w = q === 0 ? String(i / per + 1) : per === 4 ? ['', 'e', '&', 'a'][q] : per === 3 ? ['', '&', 'a'][q] : per === 2 ? '&' : ''; if (w) text(g, w, G.x0 + (i + .5) * G.cw, 59, Math.min(q ? 24 : 30, G.cw * .8), q ? Y.sec : Y.text, 'monoB', 'c'); }
+      B.rows.forEach((r, j) => { const y = G.top + j * G.rh, z = Math.min(28, G.rh * .82); text(g, r.name, 0, y + G.rh / 2 + z * .34, z, Y.text, 'ui', 'l', false, G.x0 - 14); for (let i = 0; i < B.n; i++) { const v = r.v[i], x = G.x0 + i * G.cw, a = Math.min(5, G.rh * .1), big = Math.floor(i / per) % 2 === 0; g.beginPath(); g.roundRect(x + 2, y + a, G.cw - 4, G.rh - 2 * a, Math.min(6, G.rh * .2)); if (v) { g.globalAlpha = v < .68 ? .5 : 1; g.fillStyle = Y.text; g.fill(); g.globalAlpha = 1; } else { g.fillStyle = Y.line; g.globalAlpha = (big ? .75 : .4) * (Y.strong ? .5 : 1); g.fill(); g.globalAlpha = 1; } } });
+    },
+    live(g, W, H, S, C) {
+      const B = !S.pre && beatAt(C.song, S.bar.i); if (!B?.rows.length) return; const G = this.geo(W, H, B), u = clamp((S.t - S.bar.t) / (S.bar.e - S.bar.t), 0, .9999) * B.n, i = Math.floor(u + .04) % B.n; g.globalAlpha = .22; g.fillStyle = Y.accent; g.fillRect(G.x0 + i * G.cw, G.top - 2, G.cw, G.rh * B.rows.length + 4); g.globalAlpha = 1;
+      B.rows.forEach((r, j) => { if (!r.v[i]) return; const y = G.top + j * G.rh, a = Math.min(5, G.rh * .1); g.beginPath(); g.roundRect(G.x0 + i * G.cw + 1, y + a - 1, G.cw - 2, G.rh - 2 * a + 2, Math.min(6, G.rh * .2)); g.fillStyle = Y.accent; g.fill(); });
+    },
+  },
   boxes: { name: 'Chord diagrams', w: 900, h: 230, at: 1.6, key: (S, C) => S.i + '|' + S.pre + C.song._v, draw(g, W, H, S, C) { boxes(g, W, H, S, C); } },
   scroll: {
     name: 'Scrolling part', w: 900, h: 260, at: 1.2, opts: ['track'], key: (S, C, o) => C.song._v + '|' + o.track,
@@ -249,7 +274,9 @@ function hitKit(g, W, H, tr, t) {
 const D = (id, type, x, y, w, h, o) => ({ id, type, x, y, w, h, o: o || {}, on: true });
 const NB = (tab = true) => [D('now', 'now', 50, 60, 560, 290), D('next', 'next', 640, 60, 260, 250), D('tones', 'tones', 60, 365, 560, 135), D('title', 'title', 960, 55, 900, 85), D('chart', 'chart', 960, 150, 900, 345), D('neck', 'neck', 60, 545, 870, 490), D('timeline', 'timeline', 960, 530, 900, 236), D('tab', 'tab', 960, 800, 900, 232)];
 /** Play-along: the chords written on top of the board, and tab (or chord diagrams when nobody plays a fretted guitar) */
-export const songLayout = () => NB();
+export const songLayout = s => s?.only ? loopLayout(s) : s?.loops?.some(Boolean) ? NB().map(p => p.type === 'timeline' ? { ...p, id: 'beat', type: 'beat' } : p) : NB();
+/** a drum loop on its own: the steps, the kit and the part going by */
+const loopLayout = s => { const i = s.tracks.find(t => t.kind === 'drums')?.i ?? 0; return [D('title', 'title', 60, 40, 1800, 85), D('beat', 'beat', 60, 160, 1800, 500), D('kit', 'live', 60, 700, 860, 345, { track: i }), D('scroll', 'scroll', 980, 700, 880, 345, { track: i })]; };
 /** Lessons: the guitar large with its tab, then the same notes on every other instrument that is switched on */
 export function lessonLayout(song, ins = {}) {
   const on = k => ins[k] !== false, rest = ['bass', 'piano', 'ukulele', 'mandolin', 'banjo'].filter(on), dr = song.tracks.find(t => t.kind === 'drums'), n = rest.length + (on('drums') && dr ? 1 : 0), rows = n > 3 ? 2 : n ? 1 : 0, per = rows === 2 ? Math.ceil(n / 2) : n, L = [D('title', 'title', 60, 18, 1080, 84), D('lesson', 'lesson', 60, 110, 1080, 214), D('now', 'now', 1200, 14, 340, 176), D('next', 'next', 1600, 14, 200, 192), D('tones', 'tones', 1200, 190, 540, 130)];
@@ -269,11 +296,23 @@ function still(p, P, S, C, w, h, k, lit) {
   const id = C.uid + p.id + (lit ? '+' : ''), key = [P.dyn ? P.page(S, C, w).join() + C.song._v + (P.who(C, p.o) ? '' : S.i + '' + S.pre) : P.key(S, C, p.o), p.w, p.h, p.o.labels, p.o.frets, p.o.track, p.o.ins, p.o.mlabels, C.styleId, C.scale, C.fonts, C.boardKey].join('~'), c = cache.get(id); if (c?.key === key) return c.cv;
   const cv = c?.cv && c.cv.width === Math.ceil((p.w + 60) * C.scale) && c.cv.height === Math.ceil((p.h + 60) * C.scale) ? c.cv : new OffscreenCanvas(Math.ceil((p.w + 60) * C.scale), Math.ceil((p.h + 60) * C.scale)), g = cv.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.scale(C.scale, C.scale); g.translate(30, 30); g.scale(k, k); P.draw(g, w, h, S, C, p.o, lit); cache.set(id, { key, cv }); return cv;
 }
+const sizeOf = (p, P) => { const k = Math.min(p.w / P.w, p.h / P.h); return P.fixed ? k : clamp(k, p.type === 'timeline' ? .82 : .55, p.type === 'map' ? 1.1 : 4); };
+/** Everything that does not move, kept as one picture: the backdrop and every panel's still layer. Not used when panels overlap, since the order matters then. */
+function flatten(g, S, C, T) {
+  const L = C.layout.filter(p => p.on && PANELS[p.type] && !(p.type === 'live' && !C.song.tracks[p.o.track])); let key = C.styleId + C.boardKey;
+  for (const p of L) { const P = PANELS[p.type], k = sizeOf(p, P); still(p, P, S, C, p.w / k, p.h / k, k); key += '|' + p.x + ',' + p.y + cache.get(C.uid + p.id).key; }
+  let f = cache.get(C.uid + '#flat'); const w = Math.round(FW * C.scale), h = Math.round(FH * C.scale);
+  if (f?.key !== key) {
+    const over = L.some((a, i) => L.some((b, j) => j > i && Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x) > 8 && Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y) > 8)), cv = f?.cv?.width === w && f.cv.height === h ? f.cv : over ? null : new OffscreenCanvas(w, h); f = { key, over, cv }; cache.set(C.uid + '#flat', f);
+    if (!over) { const b = cv.getContext('2d'); b.setTransform(1, 0, 0, 1, 0, 0); b.globalAlpha = 1; b.clearRect(0, 0, w, h); b.scale(C.scale, C.scale); if (!Y.moves) Y.back(b, T); for (const p of L) { const c = cache.get(C.uid + p.id).cv; b.drawImage(c, p.x - 30, p.y - 30, c.width / C.scale, c.height / C.scale); } }
+  }
+  if (f.over) return false; if (Y.moves) Y.back(g, T); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(f.cv, 0, 0); g.setTransform(C.scale, 0, 0, C.scale, 0, 0); return true;
+}
 export function drawFrame(g, C, T) {
-  Y = C.look; BD = C.board || {}; const S = stateAt(C, T); g.setTransform(C.scale, 0, 0, C.scale, 0, 0); g.globalAlpha = 1; Y.back(g, T);
+  Y = C.look; BD = C.board || {}; const S = stateAt(C, T); g.setTransform(C.scale, 0, 0, C.scale, 0, 0); g.globalAlpha = 1; const flat = !C.intro || T > 3 ? flatten(g, S, C, T) : false; if (!flat) Y.back(g, T);
   for (const p of C.layout) {
     if (!p.on) continue; const P = PANELS[p.type]; if (!P || P === PANELS.live && !C.song.tracks[p.o.track]) continue; const at = C.intro ? P.at : 0; if (T < at - 1e-6) continue;
-    const k = Math.min(p.w / P.w, p.h / P.h), kk = P.fixed ? k : clamp(k, p.type === 'timeline' ? .82 : .55, p.type === 'map' ? 1.1 : 4), w = p.w / kk, h = p.h / kk, cv = still(p, P, S, C, w, h, kk), put = c => g.drawImage(c, p.x - 30, p.y - 30, c.width / C.scale, c.height / C.scale); put(cv);
+    const kk = sizeOf(p, P), w = p.w / kk, h = p.h / kk, cv = still(p, P, S, C, w, h, kk), put = c => g.drawImage(c, p.x - 30, p.y - 30, c.width / C.scale, c.height / C.scale); flat || put(cv);
     if (P.live) { const lit = P.pair ? (x, y, a, b) => { if (a <= 0) return; const c = still(p, P, S, C, w, h, kk, true); g.save(); g.setTransform(C.scale, 0, 0, C.scale, 0, 0); g.beginPath(); g.rect(p.x + x * kk, p.y + y * kk, a * kk, b * kk); g.clip(); put(c); g.restore(); } : null; g.save(); g.translate(p.x, p.y); g.scale(kk, kk); P.live(g, w, h, S, C, p.o, lit); g.restore(); }
     const f = Math.floor((T - at) * 30 + .01); if (C.intro && f < 4) { g.fillStyle = `rgba(${Y.flash},${[.5, .3, .15, .06][f]})`; g.fillRect(p.x, p.y, p.w, p.h); }
   }
