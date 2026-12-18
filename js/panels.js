@@ -232,7 +232,7 @@ export const PANELS = {
       B.rows.forEach((r, j) => { const y = G.top + j * G.rh, z = Math.min(28, G.rh * .82); text(g, r.name, 0, y + G.rh / 2 + z * .34, z, Y.text, 'ui', 'l', false, G.x0 - 14); for (let i = 0; i < B.n; i++) { const v = r.v[i], x = G.x0 + i * G.cw, a = Math.min(5, G.rh * .1), big = Math.floor(i / per) % 2 === 0; g.beginPath(); g.roundRect(x + 2, y + a, G.cw - 4, G.rh - 2 * a, Math.min(6, G.rh * .2)); if (v) { g.globalAlpha = v < .68 ? .5 : 1; g.fillStyle = Y.text; g.fill(); g.globalAlpha = 1; } else { g.fillStyle = Y.line; g.globalAlpha = (big ? .75 : .4) * (Y.strong ? .5 : 1); g.fill(); g.globalAlpha = 1; } } });
     },
     live(g, W, H, S, C) {
-      const B = !S.pre && beatAt(C.song, S.bar.i); if (!B?.rows.length) return; const G = this.geo(W, H, B), u = clamp((S.t - S.bar.t) / (S.bar.e - S.bar.t), 0, .9999) * B.n, i = Math.floor(u + .04) % B.n; g.globalAlpha = .22; g.fillStyle = Y.accent; g.fillRect(G.x0 + i * G.cw, G.top - 2, G.cw, G.rh * B.rows.length + 4); g.globalAlpha = 1;
+      const B = !S.pre && beatAt(C.song, S.bar.i); if (!B || !B.rows.length) return; const G = this.geo(W, H, B), u = clamp((S.t - S.bar.t) / (S.bar.e - S.bar.t), 0, .9999) * B.n, i = Math.floor(u + .04) % B.n; g.globalAlpha = .22; g.fillStyle = Y.accent; g.fillRect(G.x0 + i * G.cw, G.top - 2, G.cw, G.rh * B.rows.length + 4); g.globalAlpha = 1;
       B.rows.forEach((r, j) => { if (!r.v[i]) return; const y = G.top + j * G.rh, a = Math.min(5, G.rh * .1); g.beginPath(); g.roundRect(G.x0 + i * G.cw + 1, y + a - 1, G.cw - 2, G.rh - 2 * a + 2, Math.min(6, G.rh * .2)); g.fillStyle = Y.accent; g.fill(); });
     },
   },
