@@ -1,0 +1,610 @@
+FAVS PROGRESSIONS VOL. 1 - PACK 3 (songs 81-120)
+Composed and produced by Jack Orville Rose Jr. with ManicRulesGuitar
+
+081. Nocturne Op. 9 No. 2 Changes (Jazz Trio) - Eb Major  -  Favs Jazz Trio
+    Changes from: "Nocturne Op. 9 No. 2" by Chopin (Favs), Eb major, original tempo 60 BPM
+    Original chorus: V | V7 | I | vi | ii | V7 | I | I
+    Eb major, 90 bpm, 12/8, swing feel
+    Lineup: Piano Right Hand, Piano Left Hand, Upright Bass, Drums
+    Arrangement: Intro > Verse > Chorus > Outro
+      Intro         | Bb         | Bb7        |
+      Verse         | Eb         | Bb7        | Eb         | Ab         |
+                    | Eb         | Bb7        | Eb         | Eb         |
+      Chorus        | Bb         | Bb7        | Eb         | Cm         |
+                    | Fm         | Bb7        | Eb         | Eb         |
+      Outro         | Bb         | Bb7        |
+      End           | Eb |
+
+    Style: Jazz Trio (Jazz Trio)
+
+082. Nocturne Op. 9 No. 2 Changes (Blues Trio) - Eb Major  -  Favs Blues Trio
+    Changes from: "Nocturne Op. 9 No. 2" by Chopin (Favs), Eb major, original tempo 60 BPM
+    Original chorus: V | V7 | I | vi | ii | V7 | I | I
+    Eb major, 90 bpm, 12/8
+    Lineup: Blues Guitar, Electric Bass, Drums
+    Arrangement: Intro > Verse > Chorus > Outro
+      Intro         | Bb         | Bb7        |
+      Verse         | Eb         | Bb7        | Eb         | Ab         |
+                    | Eb         | Bb7        | Eb         | Eb         |
+      Chorus        | Bb         | Bb7        | Eb         | Cm         |
+                    | Fm         | Bb7        | Eb         | Eb         |
+      Outro         | Bb         | Bb7        |
+      End           | Eb9 |
+
+    Style: Blues Trio (Blues Trio)
+
+083. Nocturne Op. 9 No. 2 Changes (Cello Group) - Eb Major  -  Favs Cello Group
+    Changes from: "Nocturne Op. 9 No. 2" by Chopin (Favs), Eb major, original tempo 60 BPM
+    Original chorus: V | V7 | I | vi | ii | V7 | I | I
+    Eb major, 90 bpm, 12/8
+    Lineup: Cello 1, Cello 2, Cello 3, Cello 4
+    Arrangement: Intro > Verse > Chorus > Outro
+      Intro         | Bb         | Bb7        |
+      Verse         | Eb         | Bb7        | Eb         | Ab         |
+                    | Eb         | Bb7        | Eb         | Eb         |
+      Chorus        | Bb         | Bb7        | Eb         | Cm         |
+                    | Fm         | Bb7        | Eb         | Eb         |
+      Outro         | Bb         | Bb7        |
+      End           | Eb |
+
+    Style: Cello Group (Cello Group)
+
+084. Nocturne Op. 9 No. 2 Changes (Bluegrass Band) - Eb Major  -  Blue Ridge Runners
+    Changes from: "Nocturne Op. 9 No. 2" by Chopin (Favs), Eb major, original tempo 60 BPM
+    Original chorus: V | V7 | I | vi | ii | V7 | I | I
+    Eb major, 180 bpm, 12/8
+    Lineup: Mandolin, Banjo, Guitar, Fiddle, Upright Bass
+    Arrangement: Intro > Verse 1 > Chorus 1 > Verse 2 > Chorus 2 > Outro
+      Intro         | Bb         | Bb7        |
+      Verse         | Eb         | Bb7        | Eb         | Ab         |
+                    | Eb         | Bb7        | Eb         | Eb         |
+      Chorus        | Bb         | Bb7        | Eb         | Cm         |
+                    | Fm         | Bb7        | Eb         | Eb         |
+      Outro         | Bb         | Bb7        |
+      End           | Eb |
+
+    Style: Bluegrass Band (Bluegrass Band)
+
+085. Nocturne Op. 9 No. 2 Changes (Pop) - Eb Major  -  Paper Lanterns
+    Changes from: "Nocturne Op. 9 No. 2" by Chopin (Favs), Eb major, original tempo 60 BPM
+    Original chorus: V | V7 | I | vi | ii | V7 | I | I
+    Eb major, 180 bpm, 12/8
+    Lineup: Glockenspiel, Clean Guitar, Acoustic Guitar, Upright Piano, Bass, Drums
+    Arrangement: Intro > Verse 1 > Chorus 1 > Verse 2 > Chorus 2 > Outro
+      Intro         | Bb         | Bb7        |
+      Verse         | Eb         | Bb7        | Eb         | Ab         |
+                    | Eb         | Bb7        | Eb         | Eb         |
+      Chorus        | Bb         | Bb7        | Eb         | Cm         |
+                    | Fm         | Bb7        | Eb         | Eb         |
+      Outro         | Bb         | Bb7        |
+      End           | Eb |
+
+    Style: Pop (Pop)
+
+086. Nocturne Op. 9 No. 2 Changes (Blues) - Eb Major  -  Texas Flood Trio
+    Changes from: "Nocturne Op. 9 No. 2" by Chopin (Favs), Eb major, original tempo 60 BPM
+    Original chorus: V | V7 | I | vi | ii | V7 | I | I
+    Eb major, 90 bpm, 12/8
+    Lineup: Lead Guitar, Rhythm Guitar, Organ, Bass, Drums
+    Arrangement: Intro > Verse > Chorus > Outro
+      Intro         | Bb         | Bb7        |
+      Verse         | Eb         | Bb7        | Eb         | Ab         |
+                    | Eb         | Bb7        | Eb         | Eb         |
+      Chorus        | Bb         | Bb7        | Eb         | Cm         |
+                    | Fm         | Bb7        | Eb         | Eb         |
+      Outro         | Bb         | Bb7        |
+      End           | Eb13 |
+
+    Style: Blues (Blues)
+
+087. Nocturne Op. 9 No. 2 Changes (Metal) - Eb Major  -  Iron Anvil
+    Changes from: "Nocturne Op. 9 No. 2" by Chopin (Favs), Eb major, original tempo 60 BPM
+    Original chorus: V | V7 | I | vi | ii | V7 | I | I
+    Eb major, 120 bpm, 4/4
+    Lineup: Lead Guitar, Rhythm Guitar, Harmony Guitar, Bass, Drums
+    Arrangement: Intro > Verse 1 > Chorus 1 > Verse 2 > Chorus 2 > Outro
+      Intro         | Bb         | Bb7        |
+      Verse         | Eb         | Bb7        | Eb         | Ab         |
+                    | Eb         | Bb7        | Eb         | Eb         |
+      Chorus        | Bb         | Bb7        | Eb         | Cm         |
+                    | Fm         | Bb7        | Eb         | Eb         |
+      Outro         | Bb         | Bb7        |
+      End           | Eb |
+
+    Style: Metal (Metal)
+
+088. Nocturne Op. 9 No. 2 Changes (Jazz) - Eb Major  -  Pacific Quartet
+    Changes from: "Nocturne Op. 9 No. 2" by Chopin (Favs), Eb major, original tempo 60 BPM
+    Original chorus: V | V7 | I | vi | ii | V7 | I | I
+    Eb major, 90 bpm, 12/8, swing feel
+    Lineup: Alto Sax, Jazz Guitar, Piano, Upright Bass, Drums
+    Arrangement: Intro > Verse > Chorus > Outro
+      Intro         | Bb         | Bb7        |
+      Verse         | Eb         | Bb7        | Eb         | Ab         |
+                    | Eb         | Bb7        | Eb         | Eb         |
+      Chorus        | Bb         | Bb7        | Eb         | Cm         |
+                    | Fm         | Bb7        | Eb         | Eb         |
+      Outro         | Bb         | Bb7        |
+      End           | Eb |
+
+    Style: Jazz (Jazz)
+
+089. Prelude Op. 28 No. 4 in E minor Changes (Jazz Trio) - E Minor  -  Favs Jazz Trio
+    Changes from: "Prelude Op. 28 No. 4 in E minor" by Chopin (Favs), E minor, original tempo 60 BPM
+    Original chorus: iv | i | V7 | i
+    E minor, 60 bpm, 4/4, swing feel
+    Lineup: Piano Right Hand, Piano Left Hand, Upright Bass, Drums
+    Arrangement: Intro > Verse 1 > Chorus 1 > Verse 2 > Chorus 2 > Outro
+      Intro         | Am         | Em         |
+      Verse         | Em         | B7         | Em         | Am         |
+                    | B7         | Em         |
+      Chorus        | Am         | Em         | B7         | Em         |
+      Outro         | Am         | Em         |
+      End           | Em |
+
+    Style: Jazz Trio (Jazz Trio)
+
+090. Prelude Op. 28 No. 4 in E minor Changes (Blues Trio) - E Minor  -  Favs Blues Trio
+    Changes from: "Prelude Op. 28 No. 4 in E minor" by Chopin (Favs), E minor, original tempo 60 BPM
+    Original chorus: iv | i | V7 | i
+    E minor, 60 bpm, 4/4, swing feel
+    Lineup: Blues Guitar, Electric Bass, Drums
+    Arrangement: Intro > Verse 1 > Chorus 1 > Verse 2 > Chorus 2 > Outro
+      Intro         | Am         | Em         |
+      Verse         | Em         | B7         | Em         | Am         |
+                    | B7         | Em         |
+      Chorus        | Am         | Em         | B7         | Em         |
+      Outro         | Am         | Em         |
+      End           | Em7 |
+
+    Style: Blues Trio (Blues Trio)
+
+091. Prelude Op. 28 No. 4 in E minor Changes (Cello Group) - E Minor  -  Favs Cello Group
+    Changes from: "Prelude Op. 28 No. 4 in E minor" by Chopin (Favs), E minor, original tempo 60 BPM
+    Original chorus: iv | i | V7 | i
+    E minor, 60 bpm, 4/4
+    Lineup: Cello 1, Cello 2, Cello 3, Cello 4
+    Arrangement: Intro > Verse 1 > Chorus 1 > Verse 2 > Chorus 2 > Outro
+      Intro         | Am         | Em         |
+      Verse         | Em         | B7         | Em         | Am         |
+                    | B7         | Em         |
+      Chorus        | Am         | Em         | B7         | Em         |
+      Outro         | Am         | Em         |
+      End           | Em |
+
+    Style: Cello Group (Cello Group)
+
+092. Prelude Op. 28 No. 4 in E minor Changes (Bluegrass Band) - E Minor  -  Holler & Hymn
+    Changes from: "Prelude Op. 28 No. 4 in E minor" by Chopin (Favs), E minor, original tempo 60 BPM
+    Original chorus: iv | i | V7 | i
+    E minor, 120 bpm, 4/4
+    Lineup: Mandolin, Fiddle, Banjo, Guitar, Upright Bass, Drums
+    Arrangement: Intro > Verse 1 > Chorus 1 > Verse 2 > Chorus 2 > Verse 3 > Chorus 3 > Outro
+      Intro         | Am         | Em         |
+      Verse         | Em         | B7         | Em         | Am         |
+                    | B7         | Em         |
+      Chorus        | Am         | Em         | B7         | Em         |
+      Outro         | Am         | Em         |
+      End           | Em |
+
+    Style: Bluegrass Band (Bluegrass Band)
+
+093. Prelude Op. 28 No. 4 in E minor Changes (Pop) - E Minor  -  Bedroom Satellites
+    Changes from: "Prelude Op. 28 No. 4 in E minor" by Chopin (Favs), E minor, original tempo 60 BPM
+    Original chorus: iv | i | V7 | i
+    E minor, 120 bpm, 4/4
+    Lineup: Clean Guitar, Electric Piano, Synth Pad, Vibraphone, Bass, Drums
+    Arrangement: Intro > Verse 1 > Chorus 1 > Verse 2 > Chorus 2 > Verse 3 > Chorus 3 > Outro
+      Intro         | Am         | Em         |
+      Verse         | Em         | B7         | Em         | Am         |
+                    | B7         | Em         |
+      Chorus        | Am         | Em         | B7         | Em         |
+      Outro         | Am         | Em         |
+      End           | Em |
+
+    Style: Pop (Pop)
+
+094. Prelude Op. 28 No. 4 in E minor Changes (Blues) - E Minor  -  Jump Street Horns
+    Changes from: "Prelude Op. 28 No. 4 in E minor" by Chopin (Favs), E minor, original tempo 60 BPM
+    Original chorus: iv | i | V7 | i
+    E minor, 60 bpm, 4/4, swing feel
+    Lineup: Tenor Sax, Horns, Boogie Piano, Upright, Drums
+    Arrangement: Intro > Verse > Chorus > Outro
+      Intro         | Am         | Em         |
+      Verse         | Em         | B7         | Em         | Am         |
+                    | B7         | Em         |
+      Chorus        | Am         | Em         | B7         | Em         |
+      Outro         | Am         | Em         |
+      End           | Em9 |
+
+    Style: Blues (Blues)
+
+095. Prelude Op. 28 No. 4 in E minor Changes (Metal) - E Minor  -  Cathedral of Steel
+    Changes from: "Prelude Op. 28 No. 4 in E minor" by Chopin (Favs), E minor, original tempo 60 BPM
+    Original chorus: iv | i | V7 | i
+    E minor, 120 bpm, 4/4
+    Lineup: Lead Guitar, Rhythm Guitar, Choir, Organ, Bass, Drums
+    Arrangement: Intro > Verse 1 > Chorus 1 > Verse 2 > Chorus 2 > Verse 3 > Chorus 3 > Outro
+      Intro         | Am         | Em         |
+      Verse         | Em         | B7         | Em         | Am         |
+                    | B7         | Em         |
+      Chorus        | Am         | Em         | B7         | Em         |
+      Outro         | Am         | Em         |
+      End           | Em |
+
+    Style: Metal (Metal)
+
+096. Prelude Op. 28 No. 4 in E minor Changes (Jazz) - E Minor  -  West Coast Nonet
+    Changes from: "Prelude Op. 28 No. 4 in E minor" by Chopin (Favs), E minor, original tempo 60 BPM
+    Original chorus: iv | i | V7 | i
+    E minor, 60 bpm, 4/4, swing feel
+    Lineup: Muted Trumpet, Baritone Sax, French Horn, Piano, Upright Bass, Drums
+    Arrangement: Intro > Verse 1 > Chorus 1 > Verse 2 > Chorus 2 > Outro
+      Intro         | Am         | Em         |
+      Verse         | Em         | B7         | Em         | Am         |
+                    | B7         | Em         |
+      Chorus        | Am         | Em         | B7         | Em         |
+      Outro         | Am         | Em         |
+      End           | Em |
+
+    Style: Jazz (Jazz)
+
+097. Funeral March (Sonata No. 2) Changes (Jazz Trio) - Bb Minor  -  Favs Jazz Trio
+    Changes from: "Funeral March (Sonata No. 2)" by Chopin (Favs), Bb minor, original tempo 60 BPM
+    Original chorus: bIII | bVII | bIII | bVII | bVI | bIII | bVII | bIII
+    Bb minor, 60 bpm, 4/4, swing feel
+    Lineup: Piano Right Hand, Piano Left Hand, Upright Bass, Drums
+    Arrangement: Intro > Verse > Chorus > Outro
+      Intro         | Db         | Ab         |
+      Verse         | Bbm        | Gb         | Bbm        | Gb         |
+                    | Bbm        | Gb         | F          | Bbm        |
+      Chorus        | Db         | Ab         | Db         | Ab         |
+                    | Gb         | Db         | Ab         | Db         |
+      Outro         | Db         | Ab         |
+      End           | Bbm |
+
+    Style: Jazz Trio (Jazz Trio)
+
+098. Funeral March (Sonata No. 2) Changes (Blues Trio) - Bb Minor  -  Favs Blues Trio
+    Changes from: "Funeral March (Sonata No. 2)" by Chopin (Favs), Bb minor, original tempo 60 BPM
+    Original chorus: bIII | bVII | bIII | bVII | bVI | bIII | bVII | bIII
+    Bb minor, 60 bpm, 4/4
+    Lineup: Blues Guitar, Electric Bass, Drums
+    Arrangement: Intro > Verse > Chorus > Outro
+      Intro         | Db         | Ab         |
+      Verse         | Bbm        | Gb         | Bbm        | Gb         |
+                    | Bbm        | Gb         | F          | Bbm        |
+      Chorus        | Db         | Ab         | Db         | Ab         |
+                    | Gb         | Db         | Ab         | Db         |
+      Outro         | Db         | Ab         |
+      End           | Bbm6 |
+
+    Style: Blues Trio (Blues Trio)
+
+099. Funeral March (Sonata No. 2) Changes (Cello Group) - Bb Minor  -  Favs Cello Group
+    Changes from: "Funeral March (Sonata No. 2)" by Chopin (Favs), Bb minor, original tempo 60 BPM
+    Original chorus: bIII | bVII | bIII | bVII | bVI | bIII | bVII | bIII
+    Bb minor, 60 bpm, 4/4
+    Lineup: Cello 1, Cello 2, Cello 3, Cello 4
+    Arrangement: Intro > Verse > Chorus > Outro
+      Intro         | Db         | Ab         |
+      Verse         | Bbm        | Gb         | Bbm        | Gb         |
+                    | Bbm        | Gb         | F          | Bbm        |
+      Chorus        | Db         | Ab         | Db         | Ab         |
+                    | Gb         | Db         | Ab         | Db         |
+      Outro         | Db         | Ab         |
+      End           | Bbm |
+
+    Style: Cello Group (Cello Group)
+
+100. Funeral March (Sonata No. 2) Changes (Bluegrass Band) - Bb Minor  -  Holler Creek Boys
+    Changes from: "Funeral March (Sonata No. 2)" by Chopin (Favs), Bb minor, original tempo 60 BPM
+    Original chorus: bIII | bVII | bIII | bVII | bVI | bIII | bVII | bIII
+    Bb minor, 120 bpm, 4/4
+    Lineup: Fiddle, Banjo, Mandolin, Dobro, Guitar, Upright Bass
+    Arrangement: Intro > Verse 1 > Chorus 1 > Verse 2 > Chorus 2 > Outro
+      Intro         | Db         | Ab         |
+      Verse         | Bbm        | Gb         | Bbm        | Gb         |
+                    | Bbm        | Gb         | F          | Bbm        |
+      Chorus        | Db         | Ab         | Db         | Ab         |
+                    | Gb         | Db         | Ab         | Db         |
+      Outro         | Db         | Ab         |
+      End           | Bbm |
+
+    Style: Bluegrass Band (Bluegrass Band)
+
+101. Funeral March (Sonata No. 2) Changes (Pop) - Bb Minor  -  Paper Lanterns
+    Changes from: "Funeral March (Sonata No. 2)" by Chopin (Favs), Bb minor, original tempo 60 BPM
+    Original chorus: bIII | bVII | bIII | bVII | bVI | bIII | bVII | bIII
+    Bb minor, 120 bpm, 4/4
+    Lineup: Glockenspiel, Clean Guitar, Acoustic Guitar, Upright Piano, Bass, Drums
+    Arrangement: Intro > Verse 1 > Chorus 1 > Verse 2 > Chorus 2 > Outro
+      Intro         | Db         | Ab         |
+      Verse         | Bbm        | Gb         | Bbm        | Gb         |
+                    | Bbm        | Gb         | F          | Bbm        |
+      Chorus        | Db         | Ab         | Db         | Ab         |
+                    | Gb         | Db         | Ab         | Db         |
+      Outro         | Db         | Ab         |
+      End           | Bbm |
+
+    Style: Pop (Pop)
+
+102. Funeral March (Sonata No. 2) Changes (Blues) - Bb Minor  -  Chicago Southside Band
+    Changes from: "Funeral March (Sonata No. 2)" by Chopin (Favs), Bb minor, original tempo 60 BPM
+    Original chorus: bIII | bVII | bIII | bVII | bVI | bIII | bVII | bIII
+    Bb minor, 60 bpm, 4/4
+    Lineup: Harmonica, Electric Guitar, Piano, Bass, Drums
+    Arrangement: Intro > Verse > Chorus > Outro
+      Intro         | Db         | Ab         |
+      Verse         | Bbm        | Gb         | Bbm        | Gb         |
+                    | Bbm        | Gb         | F          | Bbm        |
+      Chorus        | Db         | Ab         | Db         | Ab         |
+                    | Gb         | Db         | Ab         | Db         |
+      Outro         | Db         | Ab         |
+      End           | Bbm7 |
+
+    Style: Blues (Blues)
+
+103. Funeral March (Sonata No. 2) Changes (Metal) - Bb Minor  -  Iron Anvil
+    Changes from: "Funeral March (Sonata No. 2)" by Chopin (Favs), Bb minor, original tempo 60 BPM
+    Original chorus: bIII | bVII | bIII | bVII | bVI | bIII | bVII | bIII
+    Bb minor, 120 bpm, 4/4
+    Lineup: Lead Guitar, Rhythm Guitar, Harmony Guitar, Bass, Drums
+    Arrangement: Intro > Verse 1 > Chorus 1 > Verse 2 > Chorus 2 > Outro
+      Intro         | Db         | Ab         |
+      Verse         | Bbm        | Gb         | Bbm        | Gb         |
+                    | Bbm        | Gb         | F          | Bbm        |
+      Chorus        | Db         | Ab         | Db         | Ab         |
+                    | Gb         | Db         | Ab         | Db         |
+      Outro         | Db         | Ab         |
+      End           | Bbm |
+
+    Style: Metal (Metal)
+
+104. Funeral March (Sonata No. 2) Changes (Jazz) - Bb Minor  -  Pacific Quartet
+    Changes from: "Funeral March (Sonata No. 2)" by Chopin (Favs), Bb minor, original tempo 60 BPM
+    Original chorus: bIII | bVII | bIII | bVII | bVI | bIII | bVII | bIII
+    Bb minor, 60 bpm, 4/4, swing feel
+    Lineup: Alto Sax, Jazz Guitar, Piano, Upright Bass, Drums
+    Arrangement: Intro > Verse > Chorus > Outro
+      Intro         | Db         | Ab         |
+      Verse         | Bbm        | Gb         | Bbm        | Gb         |
+                    | Bbm        | Gb         | F          | Bbm        |
+      Chorus        | Db         | Ab         | Db         | Ab         |
+                    | Gb         | Db         | Ab         | Db         |
+      Outro         | Db         | Ab         |
+      End           | Bbm |
+
+    Style: Jazz (Jazz)
+
+105. Raindrop Prelude Op. 28 No. 15 Changes (Jazz Trio) - Db Major  -  Favs Jazz Trio
+    Changes from: "Raindrop Prelude Op. 28 No. 15" by Chopin (Favs), Db major, original tempo 66 BPM
+    Original chorus: i | V7 | i | V7
+    Db major, 66 bpm, 4/4, swing feel
+    Lineup: Piano Right Hand, Piano Left Hand, Upright Bass, Drums
+    Arrangement: Intro > Verse 1 > Chorus 1 > Verse 2 > Chorus 2 > Outro
+      Intro         | Dbm        | Ab7        |
+      Verse         | Db         | Ab7        | Db         | Ab7        |
+      Chorus        | Dbm        | Ab7        | Dbm        | Ab7        |
+      Outro         | Dbm        | Ab7        |
+      End           | Db |
+
+    Style: Jazz Trio (Jazz Trio)
+
+106. Raindrop Prelude Op. 28 No. 15 Changes (Blues Trio) - Db Major  -  Favs Blues Trio
+    Changes from: "Raindrop Prelude Op. 28 No. 15" by Chopin (Favs), Db major, original tempo 66 BPM
+    Original chorus: i | V7 | i | V7
+    Db major, 66 bpm, 4/4, swing feel
+    Lineup: Blues Guitar, Electric Bass, Drums
+    Arrangement: Intro > Verse 1 > Chorus 1 > Verse 2 > Chorus 2 > Outro
+      Intro         | Dbm        | Ab7        |
+      Verse         | Db         | Ab7        | Db         | Ab7        |
+      Chorus        | Dbm        | Ab7        | Dbm        | Ab7        |
+      Outro         | Dbm        | Ab7        |
+      End           | Db9 |
+
+    Style: Blues Trio (Blues Trio)
+
+107. Raindrop Prelude Op. 28 No. 15 Changes (Cello Group) - Db Major  -  Favs Cello Group
+    Changes from: "Raindrop Prelude Op. 28 No. 15" by Chopin (Favs), Db major, original tempo 66 BPM
+    Original chorus: i | V7 | i | V7
+    Db major, 66 bpm, 4/4
+    Lineup: Cello 1, Cello 2, Cello 3, Cello 4
+    Arrangement: Intro > Verse 1 > Chorus 1 > Verse 2 > Chorus 2 > Outro
+      Intro         | Dbm        | Ab7        |
+      Verse         | Db         | Ab7        | Db         | Ab7        |
+      Chorus        | Dbm        | Ab7        | Dbm        | Ab7        |
+      Outro         | Dbm        | Ab7        |
+      End           | Db |
+
+    Style: Cello Group (Cello Group)
+
+108. Raindrop Prelude Op. 28 No. 15 Changes (Bluegrass Band) - Db Major  -  Blue Ridge Runners
+    Changes from: "Raindrop Prelude Op. 28 No. 15" by Chopin (Favs), Db major, original tempo 66 BPM
+    Original chorus: i | V7 | i | V7
+    Db major, 132 bpm, 4/4
+    Lineup: Mandolin, Banjo, Guitar, Fiddle, Upright Bass
+    Arrangement: Intro > Verse 1 > Chorus 1 > Verse 2 > Chorus 2 > Verse 3 > Chorus 3 > Verse 4 > Chorus 4 > Outro
+      Intro         | Dbm        | Ab7        |
+      Verse         | Db         | Ab7        | Db         | Ab7        |
+      Chorus        | Dbm        | Ab7        | Dbm        | Ab7        |
+      Outro         | Dbm        | Ab7        |
+      End           | Db |
+
+    Style: Bluegrass Band (Bluegrass Band)
+
+109. Raindrop Prelude Op. 28 No. 15 Changes (Pop) - Db Major  -  Bedroom Satellites
+    Changes from: "Raindrop Prelude Op. 28 No. 15" by Chopin (Favs), Db major, original tempo 66 BPM
+    Original chorus: i | V7 | i | V7
+    Db major, 132 bpm, 4/4
+    Lineup: Clean Guitar, Electric Piano, Synth Pad, Vibraphone, Bass, Drums
+    Arrangement: Intro > Verse 1 > Chorus 1 > Verse 2 > Chorus 2 > Verse 3 > Chorus 3 > Verse 4 > Chorus 4 > Outro
+      Intro         | Dbm        | Ab7        |
+      Verse         | Db         | Ab7        | Db         | Ab7        |
+      Chorus        | Dbm        | Ab7        | Dbm        | Ab7        |
+      Outro         | Dbm        | Ab7        |
+      End           | Db |
+
+    Style: Pop (Pop)
+
+110. Raindrop Prelude Op. 28 No. 15 Changes (Blues) - Db Major  -  Texas Flood Trio
+    Changes from: "Raindrop Prelude Op. 28 No. 15" by Chopin (Favs), Db major, original tempo 66 BPM
+    Original chorus: i | V7 | i | V7
+    Db major, 66 bpm, 4/4, swing feel
+    Lineup: Lead Guitar, Rhythm Guitar, Organ, Bass, Drums
+    Arrangement: Intro > Verse 1 > Chorus 1 > Verse 2 > Chorus 2 > Outro
+      Intro         | Dbm        | Ab7        |
+      Verse         | Db         | Ab7        | Db         | Ab7        |
+      Chorus        | Dbm        | Ab7        | Dbm        | Ab7        |
+      Outro         | Dbm        | Ab7        |
+      End           | Db7 |
+
+    Style: Blues (Blues)
+
+111. Raindrop Prelude Op. 28 No. 15 Changes (Metal) - Db Major  -  Cathedral of Steel
+    Changes from: "Raindrop Prelude Op. 28 No. 15" by Chopin (Favs), Db major, original tempo 66 BPM
+    Original chorus: i | V7 | i | V7
+    Db major, 132 bpm, 4/4
+    Lineup: Lead Guitar, Rhythm Guitar, Choir, Organ, Bass, Drums
+    Arrangement: Intro > Verse 1 > Chorus 1 > Verse 2 > Chorus 2 > Verse 3 > Chorus 3 > Verse 4 > Chorus 4 > Outro
+      Intro         | Dbm        | Ab7        |
+      Verse         | Db         | Ab7        | Db         | Ab7        |
+      Chorus        | Dbm        | Ab7        | Dbm        | Ab7        |
+      Outro         | Dbm        | Ab7        |
+      End           | Db |
+
+    Style: Metal (Metal)
+
+112. Raindrop Prelude Op. 28 No. 15 Changes (Jazz) - Db Major  -  West Coast Nonet
+    Changes from: "Raindrop Prelude Op. 28 No. 15" by Chopin (Favs), Db major, original tempo 66 BPM
+    Original chorus: i | V7 | i | V7
+    Db major, 66 bpm, 4/4, swing feel
+    Lineup: Muted Trumpet, Baritone Sax, French Horn, Piano, Upright Bass, Drums
+    Arrangement: Intro > Verse 1 > Chorus 1 > Verse 2 > Chorus 2 > Outro
+      Intro         | Dbm        | Ab7        |
+      Verse         | Db         | Ab7        | Db         | Ab7        |
+      Chorus        | Dbm        | Ab7        | Dbm        | Ab7        |
+      Outro         | Dbm        | Ab7        |
+      End           | Db |
+
+    Style: Jazz (Jazz)
+
+113. Waltz Op. 64 No. 2 in C-sharp minor Changes (Jazz Trio) - Db Minor  -  Favs Jazz Trio
+    Changes from: "Waltz Op. 64 No. 2 in C-sharp minor" by Chopin (Favs), C# minor, original tempo 160 BPM
+    Original chorus: I | V7 | V7 | I
+    Db minor, 160 bpm, 3/4, swing feel
+    Lineup: Piano Right Hand, Piano Left Hand, Upright Bass, Drums
+    Arrangement: Intro > Verse 1 > Chorus 1 > Verse 2 > Chorus 2 > Verse 3 > Chorus 3 > Verse 4 > Chorus 4 > Verse 5 > Chorus 5 > Verse 6 > Chorus 6 > Outro
+      Intro         | Db         | Ab7        |
+      Verse         | Dbm        | Ab7        | Dbm        | Gbm        |
+                    | Ab7        | Dbm        |
+      Chorus        | Db         | Ab7        | Ab7        | Db         |
+      Outro         | Db         | Ab7        |
+      End           | Dbm |
+
+    Style: Jazz Trio (Jazz Trio)
+
+114. Waltz Op. 64 No. 2 in C-sharp minor Changes (Blues Trio) - Db Minor  -  Favs Blues Trio
+    Changes from: "Waltz Op. 64 No. 2 in C-sharp minor" by Chopin (Favs), C# minor, original tempo 160 BPM
+    Original chorus: I | V7 | V7 | I
+    Db minor, 80 bpm, 3/4
+    Lineup: Blues Guitar, Electric Bass, Drums
+    Arrangement: Intro > Verse 1 > Chorus 1 > Verse 2 > Chorus 2 > Verse 3 > Chorus 3 > Outro
+      Intro         | Db         | Ab7        |
+      Verse         | Dbm        | Ab7        | Dbm        | Gbm        |
+                    | Ab7        | Dbm        |
+      Chorus        | Db         | Ab7        | Ab7        | Db         |
+      Outro         | Db         | Ab7        |
+      End           | Dbm9 |
+
+    Style: Blues Trio (Blues Trio)
+
+115. Waltz Op. 64 No. 2 in C-sharp minor Changes (Cello Group) - Db Minor  -  Favs Cello Group
+    Changes from: "Waltz Op. 64 No. 2 in C-sharp minor" by Chopin (Favs), C# minor, original tempo 160 BPM
+    Original chorus: I | V7 | V7 | I
+    Db minor, 80 bpm, 3/4
+    Lineup: Cello 1, Cello 2, Cello 3, Cello 4
+    Arrangement: Intro > Verse 1 > Chorus 1 > Verse 2 > Chorus 2 > Verse 3 > Chorus 3 > Outro
+      Intro         | Db         | Ab7        |
+      Verse         | Dbm        | Ab7        | Dbm        | Gbm        |
+                    | Ab7        | Dbm        |
+      Chorus        | Db         | Ab7        | Ab7        | Db         |
+      Outro         | Db         | Ab7        |
+      End           | Dbm |
+
+    Style: Cello Group (Cello Group)
+
+116. Waltz Op. 64 No. 2 in C-sharp minor Changes (Bluegrass Band) - Db Minor  -  Holler & Hymn
+    Changes from: "Waltz Op. 64 No. 2 in C-sharp minor" by Chopin (Favs), C# minor, original tempo 160 BPM
+    Original chorus: I | V7 | V7 | I
+    Db minor, 160 bpm, 3/4
+    Lineup: Mandolin, Fiddle, Banjo, Guitar, Upright Bass, Drums
+    Arrangement: Intro > Verse 1 > Chorus 1 > Verse 2 > Chorus 2 > Verse 3 > Chorus 3 > Verse 4 > Chorus 4 > Verse 5 > Chorus 5 > Outro
+      Intro         | Db         | Ab7        |
+      Verse         | Dbm        | Ab7        | Dbm        | Gbm        |
+                    | Ab7        | Dbm        |
+      Chorus        | Db         | Ab7        | Ab7        | Db         |
+      Outro         | Db         | Ab7        |
+      End           | Dbm |
+
+    Style: Bluegrass Band (Bluegrass Band)
+
+117. Waltz Op. 64 No. 2 in C-sharp minor Changes (Pop) - Db Minor  -  Paper Lanterns
+    Changes from: "Waltz Op. 64 No. 2 in C-sharp minor" by Chopin (Favs), C# minor, original tempo 160 BPM
+    Original chorus: I | V7 | V7 | I
+    Db minor, 80 bpm, 3/4
+    Lineup: Glockenspiel, Clean Guitar, Acoustic Guitar, Upright Piano, Bass, Drums
+    Arrangement: Intro > Verse 1 > Chorus 1 > Verse 2 > Chorus 2 > Verse 3 > Chorus 3 > Outro
+      Intro         | Db         | Ab7        |
+      Verse         | Dbm        | Ab7        | Dbm        | Gbm        |
+                    | Ab7        | Dbm        |
+      Chorus        | Db         | Ab7        | Ab7        | Db         |
+      Outro         | Db         | Ab7        |
+      End           | Dbm |
+
+    Style: Pop (Pop)
+
+118. Waltz Op. 64 No. 2 in C-sharp minor Changes (Blues) - Db Minor  -  Jump Street Horns
+    Changes from: "Waltz Op. 64 No. 2 in C-sharp minor" by Chopin (Favs), C# minor, original tempo 160 BPM
+    Original chorus: I | V7 | V7 | I
+    Db minor, 80 bpm, 3/4
+    Lineup: Tenor Sax, Horns, Boogie Piano, Upright, Drums
+    Arrangement: Intro > Verse 1 > Chorus 1 > Verse 2 > Chorus 2 > Verse 3 > Chorus 3 > Outro
+      Intro         | Db         | Ab7        |
+      Verse         | Dbm        | Ab7        | Dbm        | Gbm        |
+                    | Ab7        | Dbm        |
+      Chorus        | Db         | Ab7        | Ab7        | Db         |
+      Outro         | Db         | Ab7        |
+      End           | Dbm9 |
+
+    Style: Blues (Blues)
+
+119. Waltz Op. 64 No. 2 in C-sharp minor Changes (Metal) - Db Minor  -  Iron Anvil
+    Changes from: "Waltz Op. 64 No. 2 in C-sharp minor" by Chopin (Favs), C# minor, original tempo 160 BPM
+    Original chorus: I | V7 | V7 | I
+    Db minor, 160 bpm, 3/4
+    Lineup: Lead Guitar, Rhythm Guitar, Harmony Guitar, Bass, Drums
+    Arrangement: Intro > Verse 1 > Chorus 1 > Verse 2 > Chorus 2 > Verse 3 > Chorus 3 > Verse 4 > Chorus 4 > Verse 5 > Chorus 5 > Verse 6 > Chorus 6 > Outro
+      Intro         | Db         | Ab7        |
+      Verse         | Dbm        | Ab7        | Dbm        | Gbm        |
+                    | Ab7        | Dbm        |
+      Chorus        | Db         | Ab7        | Ab7        | Db         |
+      Outro         | Db         | Ab7        |
+      End           | Dbm |
+
+    Style: Metal (Metal)
+
+120. Waltz Op. 64 No. 2 in C-sharp minor Changes (Jazz) - Db Minor  -  Pacific Quartet
+    Changes from: "Waltz Op. 64 No. 2 in C-sharp minor" by Chopin (Favs), C# minor, original tempo 160 BPM
+    Original chorus: I | V7 | V7 | I
+    Db minor, 160 bpm, 3/4, swing feel
+    Lineup: Alto Sax, Jazz Guitar, Piano, Upright Bass, Drums
+    Arrangement: Intro > Verse 1 > Chorus 1 > Verse 2 > Chorus 2 > Verse 3 > Chorus 3 > Verse 4 > Chorus 4 > Verse 5 > Chorus 5 > Outro
+      Intro         | Db         | Ab7        |
+      Verse         | Dbm        | Ab7        | Dbm        | Gbm        |
+                    | Ab7        | Dbm        |
+      Chorus        | Db         | Ab7        | Ab7        | Db         |
+      Outro         | Db         | Ab7        |
+      End           | Dbm |
+
+    Style: Jazz (Jazz)
