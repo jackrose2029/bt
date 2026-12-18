@@ -3,7 +3,7 @@ import { Player } from './synth.js'; import { readAny } from './model.js'; impor
 let P = null;
 self.onmessage = e => { const m = e.data; try {
   if (m.do === 'font') { P = new Player(new Uint8Array(m.sf)); postMessage({ id: m.id }); }
-  else if (m.do === 'load') { const s = readAny(new Uint8Array(m.bytes), m.name, m.human); P.load(s.midi); P.polish(m.polish || []); P.volumes(m.vols); P.gain = P.measure(m.t1 - m.t0, m.t0); P.seek(m.t); postMessage({ id: m.id }); }
+  else if (m.do === 'load') { const s = readAny(new Uint8Array(m.bytes), m.name, m.human, m.tempo || null); P.load(s.midi); P.polish(m.polish || []); P.volumes(m.vols); P.gain = P.measure(m.t1 - m.t0, m.t0); P.seek(m.t); postMessage({ id: m.id }); }
   else if (m.do === 'polish') { P.polish(m.polish); P.gain = P.measure(m.t1 - m.t0, m.t0); P.seek(m.t); postMessage({ id: m.id }); }
   else if (m.do === 'vols') { P.volumes(m.vols); postMessage({ id: m.id }); }
   else if (m.do === 'seek') { P.seek(m.t); postMessage({ id: m.id }); }

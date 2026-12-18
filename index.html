@@ -13,7 +13,7 @@
 <header>
   <h1>Play-Along Studio</h1>
   <div class="acts">
-    <button id="bFiles" class="pri">Add files</button><button id="bFolder">Add a folder</button><button id="bEx">Examples</button>
+    <button id="bFiles" class="pri">Add files</button><button id="bFolder">Add a folder</button><button id="bEx">Library</button><button id="bWide" aria-pressed="false">Bigger picture</button><button id="bReset" title="Puts every setting back and empties the song list">Reset all</button>
   </div>
   <input type="file" id="fFiles" multiple hidden accept=".gp3,.gp4,.gp5,.gpx,.gp,.mid,.midi,.kar,.mp3,.wav,.m4a,.ogg,.flac,.zip,.txt"><input type="file" id="fFolder" webkitdirectory multiple hidden><input type="file" id="fAudio" hidden accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac"><input type="file" id="fLayout" hidden accept=".json">
 </header>
@@ -31,17 +31,18 @@
       <button id="bStart" class="ic" aria-label="Back to the start" title="Back to the start (home)"><svg viewBox="0 0 24 24" width="18"><path d="M5 5h3v14H5zM20 5v14L9 12z" fill="currentColor"/></svg></button>
       <span id="tm">0:00 / 0:00</span>
       <div id="seek" role="slider" tabindex="0" aria-label="Position in the video" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="secs"></div><div id="fill"></div></div>
+      <button id="bPrev" class="ic" aria-label="Previous in the library" title="Previous in the library" hidden>&#8249;</button><button id="bNext" class="ic" aria-label="Next in the library" title="Next in the library" hidden>&#8250;</button>
       <button id="bLoop" aria-pressed="false" title="Repeat the section you are in">Loop section</button>
       <label class="vol" title="Volume"><svg viewBox="0 0 24 24" width="18" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 8c1.6 2 1.6 6 0 8M18.5 5.5c3 3.500 3 9.500 0 13" fill="none" stroke="currentColor" stroke-width="2"/></svg><input type="range" id="vol" min="0" max="1" step=".01" value="1" aria-label="Volume"></label>
       <button id="bFull" class="ic" aria-label="Full screen" title="Full screen (F)"><svg viewBox="0 0 24 24" width="18"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
     </div>
   </section>
   <section id="side" aria-label="Settings">
-    <div role="tablist" id="tabs"><button role="tab" data-t="look">Look</button><button role="tab" data-t="layout">Layout</button><button role="tab" data-t="sound">Sound</button><button role="tab" data-t="song">Song</button><button role="tab" data-t="export">Export</button></div>
+    <div role="tablist" id="tabs"><button role="tab" data-t="look">Look</button><button role="tab" data-t="layout">Layout</button><button role="tab" data-t="board">Board</button><button role="tab" data-t="sound">Sound</button><button role="tab" data-t="song">Song</button><button role="tab" data-t="export">Export</button></div>
     <div id="pane" role="tabpanel"></div>
   </section>
 </main>
-<dialog id="dEx"><form method="dialog"><h2>Examples</h2><p class="dim">40 chord progressions from Chopin pieces, each as Guitar Pro 3 and MIDI.</p><div class="row"><button type="button" id="exAll" class="pri">Add all 40</button><button value="x">Close</button></div><ul id="exList"></ul></form></dialog>
+<dialog id="dEx"><form method="dialog"><div class="sh"><h2>Library</h2><button value="x">Close</button></div><div id="libSets" class="chips"></div><div class="row"><input type="search" id="libQ" placeholder="Search by name, key, style or scale" aria-label="Search the library"><select id="libTag" aria-label="Style or subject"></select><select id="libLevel" aria-label="Level or kind"></select></div><ul id="exList"></ul><div class="row"><button type="button" id="exAll"></button><span id="exCount" class="dim"></span></div></form></dialog>
 <dialog id="dJob"><h2 id="jT">Making your video</h2><p id="jN"></p><canvas id="jC" width="640" height="360"></canvas><progress id="jP" max="1" value="0"></progress><p id="jS" class="dim"></p><ul id="jL"></ul><div class="row"><button id="jX">Cancel</button></div></dialog>
 <div id="hover" hidden>Drop to add</div>
 <noscript>This page needs JavaScript.</noscript>

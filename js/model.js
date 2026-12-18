@@ -66,7 +66,7 @@ export function readGuitarPro(bytes, name, human = 0, tempo = null) {
   const settings = new at.Settings(); const score = at.importer.ScoreLoader.loadScoreFromBytes(bytes, settings);
   const mf = new at.MidiFileX(); let cur = null; const tempos = [], caught = score.tracks.map(() => []), open = new Map();
   class H extends at.MidiHandler {
-    addTempo(k, b) { tempos.push([k + this.tickShift, b]); super.addTempo(k, b); }
+    addTempo(k, b) { tempos.push([k + this.tickShift, b]); super.addTempo(k, tempo ? tempo.steady || b * tempo.scale : b); }
     addNote(tr, st, len, key, vel, ch) { const n = { k: st + this.tickShift, l: len, p: key, v: vel / 127, n: cur, b: null }; caught[tr]?.push(n); open.set(tr + ':' + key, n); const pc_ = score.tracks[tr]?.staves.some(x => x.isPercussion), bent = cur && (cur.hasBend || cur.beat?.hasWhammyBar || cur.beat?.graceType); const z = hum(st, len, vel, pc_ || bent, QT * (tempos.at(-1)?.[1] || 120) / 60); super.addNote(tr, z[0], z[1], key, z[2], ch); }
     addNoteBend(tr, k, ch, key, val) { const n = open.get(tr + ':' + key); const semi = (val - 8192) / 8192 * 12; if (n && (n.b || Math.abs(semi) > .02)) (n.b ??= []).push([k + this.tickShift, semi]); super.addNoteBend(tr, k, ch, key, val); }
   }
@@ -106,7 +106,7 @@ export function readMidi(bytes, name, human = 0, tempo = null) {
     p = end; raw.push(T);
   }
   if (!tempos.length) tempos.push([0, 120]); if (!sigs.length || sigs[0][0] > 0) sigs.unshift([0, 4, 4]); sigs.sort((a, b) => a[0] - b[0]);
-  const firstBpm = [...tempos].sort((a, b) => a[0] - b[0])[0][1], ck = clock(retime(tempos, tempo)), mf = new at.MidiFileX(), h = new at.MidiHandler(mf); for (const [k, b] of tempos) h.addTempo(k, b); for (const [k, a, b] of sigs) h.addTimeSignature(k, a, b);
+  const firstBpm = [...tempos].sort((a, b) => a[0] - b[0])[0][1], ck = clock(retime(tempos, tempo)), mf = new at.MidiFileX(), h = new at.MidiHandler(mf); for (const [k, b] of retime(tempos, tempo)) h.addTempo(k, b); for (const [k, a, b] of sigs) h.addTimeSignature(k, a, b);
   const parts = new Map(); let last = 0;
   raw.forEach((T, ti) => { const on = new Map(); for (const [k, hi, c, a, b] of T.ev) {
     const id = ti + ':' + c; if (hi === 9 && b) { const L = on.get(c * 128 + a); if (L) shut(L, k); on.set(c * 128 + a, { k, a, b, c, id }); }
@@ -118,7 +118,7 @@ export function readMidi(bytes, name, human = 0, tempo = null) {
   h.finishTrack(0, last + QT);
   const prog = {}; for (const q of parts.values()) if (q.program !== undefined) prog[q.ch] ??= q.program;
   const P = [...parts.values()].filter(q => q.notes.length), dup = {}; P.forEach(q => dup[q.name] = (dup[q.name] || 0) + 1);
-  const tracks = P.map((q, i) => { const pr = q.program ?? prog[q.ch] ?? 0, perc = q.ch === 9; const notes = q.notes.sort((a, b) => a.k - b.k || b.p - a.p).map(x => { const o = { t: ck.sec(x.k), e: ck.sec(x.k + x.l), p: x.p, v: x.v }; const w = q.wheel.filter(y => y[0] >= x.k && y[0] < x.k + x.l); if (w.some(y => Math.abs(y[1] - 8192) > 100)) o.b = w.map(([k, v]) => [ck.sec(k), (v - 8192) / 8192 * 2]); return o; });
+  const tracks = P.map((q, i) => { const pr = q.program ?? prog[q.ch] ?? 0, perc = q.ch === 9; const notes = q.notes.sort((a, b) => a.k - b.k || b.p - a.p).map(x => { const o = { t: ck.sec(x.k), e: ck.sec(x.k + x.l), p: x.p, v: x.v, k: x.k }; const w = q.wheel.filter(y => y[0] >= x.k && y[0] < x.k + x.l); if (w.some(y => Math.abs(y[1] - 8192) > 100)) o.b = w.map(([k, v]) => [ck.sec(k), (v - 8192) / 8192 * 2]); return o; });
     const tn = perc ? null : TUNE(pr); const t = { i, name: q.name && dup[q.name] === 1 ? q.name : (perc ? 'Drums' : GM[pr]), program: pr, kind: kindOf(perc, pr, tn), tuning: tn, capo: 0, ch: [q.ch], vol: q.vol ?? .8, notes }; if (tn) fingering(t, tn); return t; });
   if (!tracks.length) throw Error('This MIDI file has no notes.');
   const bars = []; let k = 0, si = 0; const secM = marks.length ? marks : texts.filter(([, s]) => /^(intro|verse|chorus|bridge|solo|outro|end|pre|head|section|part|interlude|break|coda|[A-H]\d?)\b/i.test(s)); const used = secM.filter(([, s]) => !isChord(s) || /^[A-G]$/.test(s) && secM.every(([, z]) => z.length < 3)); let mi = 0; const sections = [];

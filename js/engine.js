@@ -1,6 +1,6 @@
 // Film timing, sound and MP4 export. Nothing here touches the page.
 import { PRE, FW, FH, drawFrame, dirty } from './panels.js';
-import { STYLES, loadFonts } from './styles.js';
+import { STYLES, loadFonts, contrast, mix, ringWith } from './styles.js'; import { Limiter } from './limiter.js';
 export const SR = 44100;
 
 /** One video: a whole song, or a stretch of it. Film time runs 0-3 s reveal, then a bar of count-in, then music. */
@@ -12,7 +12,11 @@ export function makeFilm(song, o = {}) {
 }
 export const toSong = (f, T) => T - f.start + f.t0, toFilm = (f, t) => t - f.t0 + f.start;
 /** Everything drawFrame needs */
-export const scene = (f, styleId, layout, uid, scale, fonts = 0) => ({ ...f, look: STYLES[styleId], styleId, layout, uid, scale, fonts });
+let board = {}, boardKey = '';
+export const setBoard = b => { board = b || {}; boardKey = JSON.stringify(board); };
+/** a look with the person's own colours on top */
+function dress(Y) { const b = board, ink = c => contrast(c, '#0b0d12') > contrast(c, '#ffffff') ? '#0b0d12' : '#ffffff'; if (![b.cRoot, b.cNote, b.cScale, b.cBoard, b.cStrings, b.cBack, b.cText, b.cAccent].some(Boolean)) return Y; const o = Object.create(Y), ac = b.cRoot || b.cAccent; if (ac) { o.accent = ac; o.accentInk = ink(ac); o.rootBox = false; o.on = mix(b.cBack || Y.panel, ac, .16); } if (b.cNote) { o.note = b.cNote; o.noteInk = ink(b.cNote); } if (b.cScale) o.scaleC = b.cScale; if (b.cBoard) { o.board = b.cBoard; o.hole = b.cBoard; } if (b.cStrings) o.strings = b.cStrings; if (b.cText) { o.text = b.cText; o.sec = mix(b.cText, b.cBack || Y.bg, .28); } if (b.cBack) { const B = b.cBack; o.bg = B; o.panel = mix(B, o.text, .07); o.line = mix(B, o.text, .22); o.tick = mix(B, o.text, .4); if (!b.cBoard) o.hole = o.panel; o.back = g => { g.fillStyle = B; g.fillRect(0, 0, FW, FH); }; } o.ring = (g, x, y, a, h, u) => ringWith(o, g, x, y, a, h, u); return o; }
+export const scene = (f, styleId, layout, uid, scale, fonts = 0) => ({ ...f, board, boardKey, look: dress(STYLES[styleId]), styleId, layout, uid, scale, fonts });
 
 // ---- worker ----
 export class Band {
@@ -34,18 +38,17 @@ function introPCM(f) {
 }
 /** The sound of one film, read in order from any point. take: {band} for the synthesiser, or {pcm:[L,R], off, gain} for a recording */
 export class Sound {
-  constructor(film, take) { this.f = film; this.k = take; this.intro = introPCM(film); this.p = 0; this.env = 1; }
-  async seek(T) { this.p = Math.round(T * SR); this.env = 1; if (this.k.band) await this.k.band.call({ do: 'seek', t: Math.max(0, toSong(this.f, Math.max(T, this.f.start))) }); }
+  constructor(film, take) { this.f = film; this.k = take; this.intro = introPCM(film); this.p = 0; this.lim = new Limiter(SR); }
+  async seek(T) { this.p = Math.round(T * SR); this.lim.reset(); if (this.k.pcm) this.rp = Math.round((toSong(this.f, Math.max(T, this.f.start)) + this.k.off) * SR); if (this.k.band) await this.k.band.call({ do: 'seek', t: Math.max(0, toSong(this.f, Math.max(T, this.f.start))) }); }
   async block(n) {
     const f = this.f, out = new Float32Array(n * 2), s0 = Math.round(f.start * SR), p = this.p; this.p += n; const skip = Math.max(0, Math.min(n, s0 - p));
     if (p < s0) out.set(this.intro.subarray(p * 2, Math.min(this.intro.length, (p + n) * 2)));
     const m = n - skip, end = Math.round((f.start + f.t1 - f.t0) * SR), last = Math.round(f.dur * SR); if (m <= 0 || p + skip >= last) return out;
     if (this.k.band) out.set((await this.k.band.call({ do: 'block', n: m })).a, skip * 2);
-    else { const [L, R] = this.k.pcm, g = this.k.gain, i0 = Math.round((toSong(f, (p + skip) / SR) + this.k.off) * SR); for (let i = 0; i < m; i++) { const j = i0 + i; out[2 * (skip + i)] = (L[j] || 0) * g; out[2 * (skip + i) + 1] = (R[j] || 0) * g; } this.limit(out, skip); }
+    else { const [L, R] = this.k.pcm, g = this.k.gain; out.set(this.lim.take(m, k => { const a = new Float32Array(k * 2); for (let i = 0; i < k; i++) { const j = this.rp++; a[2 * i] = (L[j] || 0) * g; a[2 * i + 1] = (R[j] || 0) * g; } return a; }), skip * 2); }
     const a = f.part ? end - 600 : last - Math.round(1.0 * SR), b = f.part ? end + 5000 : last - 200; if (p + n > a) for (let i = Math.max(skip, a - p); i < n; i++) { const v = Math.max(0, 1 - (p + i - a) / (b - a)); out[2 * i] *= v; out[2 * i + 1] *= v; }
     return out;
   }
-  limit(a, skip) { const S = 64; for (let i = skip * 2; i < a.length; i += S * 2) { const e = Math.min(a.length, i + S * 2); let pk = 0; for (let j = i; j < e; j++) pk = Math.max(pk, Math.abs(a[j])); const w = pk > .84 ? .84 / pk : 1, f0 = this.env, f1 = w < f0 ? w : Math.min(w, f0 + .004); for (let j = i; j < e; j += 2) { const u = w < f0 ? Math.min(f0, w) : f0 + (f1 - f0) * (j - i) / (e - i); a[j] *= u; a[j + 1] *= u; } this.env = f1; } }
 }
 /** K-weighted, gated loudness (ITU BS.1770) of a recording -> gain towards -16 LUFS */
 export async function levelOf(buf) {
@@ -62,8 +65,16 @@ export async function support(w, h, fps) {
   if (!await M.canEncodeAudio('aac', { numberOfChannels: 2, sampleRate: SR, bitrate: 256e3 })) { const A = await import('../vendor/aac-encoder.js'); A.registerAacEncoder(); } return { ok: true, codec, M };
 }
 export const RATES = { small: 2.2e6, standard: 4.5e6, high: 10e6 };
+/** The sharpest picture this computer can finish within the time given. Encodes a short test and measures it; the result is remembered. */
+const pace = new Map();
+async function fits({ film, styleId, layout, budget, signal }) {
+  const L = [[1080, 30], [1080, 24], [720, 30], [720, 24], [540, 24]], sec = film.dur - film.T0, look = STYLES[styleId]; await loadFonts(look);
+  for (const [h, f] of L) { const key = [h, styleId, layout.length].join(); let ms = pace.get(key); if (ms === undefined) { if (signal?.aborted) throw new DOMException('cancelled', 'AbortError'); const S = await support(h * 16 / 9, h, f); if (!S.ok) continue; const M = S.M, cv = new OffscreenCanvas(h * 16 / 9, h), g = cv.getContext('2d', { alpha: false }), C = scene(film, styleId, layout, 'b' + Math.random(), h / FH), out = new M.Output({ format: new M.Mp4OutputFormat({ fastStart: false }), target: new M.BufferTarget() }), V = new M.CanvasSource(cv, { codec: S.codec, bitrate: Math.round(RATES.standard * (h / 1080) ** 1.4), keyFrameInterval: 4, latencyMode: 'quality' }); out.addVideoTrack(V, { frameRate: f }); await out.start(); const at = film.start + (film.t1 - film.t0) * .4; let t = 0; const N = 50; for (let i = 0; i < N; i++) { if (i === 10) t = performance.now(); drawFrame(g, C, at + i / f); await V.add(i / f, 1 / f); } await out.finalize(); ms = (performance.now() - t) / (N - 10); pace.set(key, ms); }
+    if (sec * f * ms / 1000 * 1.15 + sec * .05 < budget) return [h, f]; } return L.at(-1);
+}
 /** Draws and encodes one film. file: a FileSystemWritableFileStream to write straight to disk, or nothing to get a Blob back. */
-export async function exportMP4({ film, styleId, layout, take, height = 1080, fps = 30, quality = 'standard', title = '', artist = '', file = null, signal, onFrame }) {
+export async function exportMP4({ film, styleId, layout, take, height = 1080, fps = 30, quality = 'standard', title = '', artist = '', file = null, signal, onFrame, budget = 0, onPick }) {
+  if (budget) { [height, fps] = await fits({ film, styleId, layout, budget, signal }); quality = 'standard'; onPick?.(height, fps); }
   const w = height * 16 / 9, S = await support(w, height, fps); if (!S.ok) throw Error(S.why); const M = S.M, look = STYLES[styleId]; await loadFonts(look);
   const cv = new OffscreenCanvas(w, height), g = cv.getContext('2d', { alpha: false }), uid = 'x' + Math.random().toString(36).slice(2), C = scene(film, styleId, layout, uid, height / FH), snd = new Sound(film, take);
   const target = file ? new M.StreamTarget(file, { chunked: true, chunkSize: 4 * 2 ** 20 }) : new M.BufferTarget(), out = new M.Output({ format: new M.Mp4OutputFormat({ fastStart: file ? false : 'in-memory' }), target });

@@ -9,6 +9,7 @@ export const lum = h => { const [r, g, b] = hex(h).map(x => (x /= 255) <= .03928
 export const contrast = (a, b) => { a = lum(a); b = lum(b); return (Math.max(a, b) + .05) / (Math.min(a, b) + .05); };
 const a_ = (h, a) => { const [r, g, b] = hex(h); return `rgba(${r},${g},${b},${a})`; };
 const FONTS = { // display, headings, small
+  poli: ['Inter:700', 'Inter:700', 'Inter:500', 'Inter:700'],
   inv: ['Source Sans 3:700', 'Source Sans 3:700', 'IBM Plex Mono:400', 'IBM Plex Mono:600'], news: ['Abril Fatface:400', 'Playfair Display:900', 'Oswald:400', 'Oswald:600'], deco: ['Limelight:400', 'Josefin Sans:700', 'Josefin Sans:400', 'Josefin Sans:700'], crt: ['VT323:400', 'VT323:400', 'VT323:400', 'VT323:400'],
   archivo: ['Archivo:800', 'Archivo:800', 'Archivo:500', 'Archivo:700'], jost: ['Jost:700', 'Jost:700', 'Jost:400', 'Jost:600'], arch: ['Architects Daughter:400', 'Architects Daughter:400', 'Architects Daughter:400', 'Architects Daughter:400'], fredoka: ['Fredoka:600', 'Fredoka:600', 'Fredoka:400', 'Fredoka:600'],
   cond: ['Barlow Condensed:700', 'Barlow Condensed:700', 'IBM Plex Mono:400', 'IBM Plex Mono:600'], inter: ['Inter:700', 'Inter:700', 'JetBrains Mono:400', 'JetBrains Mono:700'], light: ['Inter:300', 'Inter:500', 'IBM Plex Mono:400', 'IBM Plex Mono:600'], oswald: ['Oswald:700', 'Oswald:700', 'Space Mono:400', 'Space Mono:700'],
@@ -18,9 +19,14 @@ const FONTS = { // display, headings, small
   slab: ['Alfa Slab One:400', 'Jost:700', 'Jost:400', 'Jost:600'], titan: ['Titan One:400', 'Fredoka:600', 'Fredoka:400', 'Fredoka:600'], fraunces: ['Fraunces:800', 'Fraunces:800', 'Fraunces:400', 'Fraunces:700'], typewriter: ['Courier Prime:700', 'Courier Prime:700', 'Courier Prime:400', 'Courier Prime:700'], playfair: ['Playfair Display:900', 'Playfair Display:700', 'Old Standard TT:400', 'Old Standard TT:700'],
   josefin: ['Josefin Sans:700', 'Josefin Sans:700', 'Josefin Sans:400', 'Josefin Sans:600'], grotesk: ['Space Grotesk:700', 'Space Grotesk:700', 'Space Mono:400', 'Space Mono:700'], baloo: ['Baloo 2:800', 'Baloo 2:700', 'VT323:400', 'VT323:400'], neon: ['Tilt Neon:400', 'Tilt Neon:400', 'Barlow:500', 'Barlow:600'], overpass: ['Overpass:800', 'Overpass:800', 'Overpass:400', 'Overpass:700'], lilita: ['Lilita One:400', 'Fredoka:600', 'Fredoka:400', 'Fredoka:600'], serif4: ['Source Serif 4:700', 'Source Serif 4:700', 'IBM Plex Mono:400', 'IBM Plex Mono:600'],
 };
-const CATS = ['Edit and documentary', 'Painting and illustration', 'Sketch and board', 'Traditional crafts', 'Print and printmaking', 'Graphic and type', 'Line diagrams', 'Cartoons', 'Games', 'Film and tape', 'Screens and interfaces', 'Light and lines', '3D and miniature', 'Instruments and evidence', 'Data and maps'];
+const CATS = ['Polished', 'Edit and documentary', 'Painting and illustration', 'Sketch and board', 'Traditional crafts', 'Print and printmaking', 'Graphic and type', 'Line diagrams', 'Cartoons', 'Games', 'Film and tape', 'Screens and interfaces', 'Light and lines', '3D and miniature', 'Instruments and evidence', 'Data and maps'];
 const TABLE = `
 # 0
+polished|Polished Dark|#0F1420|#1A2132|#2E3950|#F5F7FB|#B4BED0|#4C8DFF|#06122B|poli|sheen|card|none|14
+polished-light|Polished Light|#F4F6FA|#FFFFFF|#D5DBE6|#131A29|#4F5B70|#1F5EFF|#FFFFFF|poli|sheen|card|none|14
+polished-warm|Polished Warm|#16130F|#231E18|#423A30|#FBF6EE|#C9BCA9|#F2A23A|#1D1204|poli|sheen|card|none|14
+polished-stage|Polished Stage|#0B0B10|#17171F|#32323E|#FFFFFF|#B9B9C6|#19C37D|#03170E|poli|sheen|card|none|10
+# 1
 caption-news|Caption News|#151512|#23221d|#4a473d|#F7F5EF|#a8a597|#FFC21A|#0E0E0C|inter|film|box|grain|0
 newsreel|1920s Newsreel|#d5cfc1|#e0dacd|#1b1815|#1b1815|#5d564b|#1b1815|#f3eee4|news|newsprint|pencil|projector|0
 countdown|Live Countdown Split-screen|#06080A|#0f1418|#2b353b|#F2F5F7|#8d989e|#FF5B1F|#0A0B0C|cond|split|clean|none|0
@@ -29,13 +35,13 @@ visual-investigation|Visual Investigation|#0B0C0E|#141619|#2E3238|#ECEAE4|#8B909
 kino-montage|Constructivist Montage|#EDE4D0|#f6efdf|#141210|#141210|#5a5247|#D52B1E|#fff6e6|oswald|wedge|box|paper|0
 telestrator|Sports Telestrator|#12301c|#0C1411|#3b5c47|#F4F1E8|#a9bcae|#FFD400|#0C1411|cond|pitch|dashed|none|0
 news-package|Broadcast News Package|#121417|#1B1E23|#3a3f47|#F4F1E8|#a09f97|#F2CF1D|#121417|cond|stripes|box|none|0
-# 1
+# 2
 crayon-book|Crayon Picture Book|#262a5c|#333974|#7f86c9|#F4EFE3|#b9bde2|#f6cf45|#262a5c|patrick|crayon|crayon|paper|16
 watercolor|Watercolor Brush|#F1E9D8|#f8f3e8|#9FB4C4|#33424e|#5F7486|#C8442A|#fff8ee|garamond|wash|brush|paper|6
 impasto|Impasto Oil Painting|#3a2f5a|#4a3d70|#8a6fa0|#fbe6c8|#d3b3c0|#F0903a|#2a2044|fraunces|impasto|brush|none|2
 urban-sketch|Urban Sketch, Pen and Wash|#f4ecda|#fbf6e9|#7a6650|#3c3127|#7a6650|#C9573F|#fff8ea|caveat|sketchcity|sketch|paper|4
 colored-pencil|Colored-Pencil Science Illustration|#F8F4EA|#fffdf6|#B38C5C|#4D3018|#86633d|#5E8A3A|#fffdf2|patrick|soil|crayon|paper|8
-# 2
+# 3
 one-line|One-line Drawing|#F4EFE4|#faf7ef|#8b8377|#1D1A17|#766f65|#c43f35|#fff6ea|caveat|oneline|oneline|paper|0
 whiteboard|Whiteboard Explainer|#f7f8f8|#ffffff|#a9b0b8|#23262C|#666e78|#2A5CB3|#ffffff|arch|board|marker|none|4
 chalkboard|Chalkboard|#26402f|#2c4936|#b9c8b4|#f3f1e4|#b7c6b4|#f2d46b|#26402f|chalk|chalk|chalk|none|4
@@ -43,7 +49,7 @@ sketchnote|Sketchnote|#FBFAF6|#ffffff|#1E1E22|#1E1E22|#5B5852|#d98a00|#1E1E22|ka
 stick-explainer|Stick-figure Explainer|#F3F0EA|#faf8f4|#b5afa3|#24242C|#77726a|#EB4A2A|#fff6f0|jost|sticks|clean|none|2
 ipad-sketch|Tablet Sketch Explainer|#F3EADB|#faf4e9|#A8998A|#43362E|#82705f|#c85537|#fff7ec|caveat|dotgrid|marker|paper|12
 marker-paper|Marker on Paper|#FAF9F5|#ffffff|#1B1C20|#1B1C20|#6b6860|#E23B2E|#ffffff|kalam|horizon|marker|none|2
-# 3
+# 4
 ink-wash|Chinese Ink Wash|#F2ECDE|#f8f4ea|#8f897c|#1f1d1a|#6d675c|#B02E22|#fbf3e6|garamond|inkhills|brush|paper|0
 shadow-puppet|Shadow Puppetry|#e6cf95|#f1dfb0|#7d4a1c|#2c140a|#74491f|#b3261a|#ffeec4|garamond|stage|pencil|vignette|4
 ukiyoe|Ukiyo-e|#e7d7b4|#f2e6ca|#27415f|#1c2a3f|#54657a|#b5372a|#fbeed3|garamond|waves|box|paper|0
@@ -51,7 +57,7 @@ papercut-red|Red Paper-cut|#b3121a|#970c14|#ffd9a8|#fff1dc|#ffc9b4|#ffd16b|#8d0a
 paper-lantern|Paper-cut Lightbox|#0E1532|#18234d|#3F5A92|#F3E3C6|#9db0da|#FFB862|#1E0E08|josefin|lantern|glow|none|6
 stained-glass|Stained Glass|#0d0f16|#171b29|#3a4058|#f1e7cc|#a9acc0|#e2a52a|#14110a|cinzel|glass|lead|vignette|0
 gilded-illumination|Gilded Illumination|#EFE2C4|#f7eed8|#C99A3E|#2A1A10|#73563a|#C8321F|#fff2d8|fell|gilded|gold|paper|2
-# 4
+# 5
 risograph|Risograph Print|#F4EEE2|#fbf7ee|#0078BF|#1d4f8c|#3D5588|#FF48B0|#ffffff|jost|riso|riso|riso|0
 halftone-dossier|Halftone Dossier|#efe9da|#f8f4ea|#2c3e8f|#1d2a66|#5a6390|#e8457a|#ffffff|typewriter|halftone|stamp|paper|0
 woodcut|Woodcut Print|#efe6d0|#f7f0df|#17130f|#17130f|#5b5245|#17130f|#f3ead4|fell|woodcut|gouge|paper|0
@@ -60,7 +66,7 @@ silkscreen-poster|Silkscreen Travel Poster|#1d2c55|#26386a|#E0A64a|#FBE6B4|#aeba
 printed-long-take|Scratchboard Long Take|#16171B|#202127|#5b584c|#EDE5CD|#a7a08c|#C4332B|#fff0dc|fell|scratch|gouge|none|0
 pop-art|Pop Art|#FFD21F|#fff3b8|#141414|#141414|#4f4714|#E4232B|#ffffff|anton|popdots|pop|none|0
 vintage-collage|Vintage Engraving Collage|#ECDFC2|#F6EEDB|#8c7752|#221C17|#6f5e44|#C65F3A|#fff3df|typewriter|collage|stamp|paper|0
-# 5
+# 6
 swiss-motion|Swiss Motion Graphics|#F2F0EA|#FFFFFF|#111111|#111111|#5d5b56|#E30613|#ffffff|archivo|swiss|box|none|0
 spy-titles|60s Spy Title Sequence|#a92a16|#8f2110|#1B1714|#F6ECD4|#f3cdb0|#F2BE3E|#1B1714|league|spiral|riso|none|0
 art-deco|Art Deco|#0c0b0a|#171410|#8a6a2c|#f0dca2|#b39a5f|#d9ae4e|#100d08|deco|rays|gold|none|0
@@ -69,7 +75,7 @@ bauhaus-shapes|Bauhaus Shapes|#F8F7F3|#ffffff|#161C3A|#161C3A|#5b617a|#2138C8|#f
 flat-space-explainer|Scale Zoom Explainer|#1D2052|#252A63|#4D57A8|#ffffff|#aeb4e6|#FF6B5E|#1D2052|jost|galaxy|clean|none|18
 text-flash-cuts|Text Flash Cuts|#F2EFE8|#ffffff|#0A0A0C|#0A0A0C|#66635d|#D4162B|#ffffff|garamond|slab|box|none|0
 silhouette-rhythm|Silhouette Rhythm|#380A52|#4a1268|#a0407e|#FFF6DC|#e8a9c4|#FFB347|#1A083D|anton|sunset|glow|none|0
-# 6
+# 7
 blueprint|Blueprint|#18336B|#1d3c7c|#7fa3d6|#E7F0F9|#a9c4e6|#E7F0F9|#18336B|arch|blueprint|sketch|none|0
 iso-infographic|Isometric Infographic|#f3ead8|#fffaf0|#b9a98d|#231A2C|#6f6372|#e0672f|#fff6ea|jost|isogrid|clean|none|10
 teardown|Exploded Teardown|#0D0E10|#191b1e|#34363A|#F1EFE9|#96938c|#FF6B3D|#0D0E10|inter|layers|clean|vignette|4
@@ -78,38 +84,38 @@ precise-mechanism|Color-Coded Mechanism|#F3F0EA|#faf8f3|#8A97D4|#25282D|#6b6e73|
 instruction-manual|Instruction Manual Art|#F4F1EA|#FFFFFF|#1E1D1B|#1E1D1B|#66625a|#cf8a00|#1E1D1B|inter|parts|clean|none|2
 pen-plotter|Pen Plotter|#F1ECDF|#f8f4ea|#a07355|#16161C|#686662|#CC221A|#fff4ea|arch|contours|pen|none|0
 assembly-line-diagram|Assembly-Line Diagram|#F2ECE0|#FBF7EE|#24345A|#1D2030|#5c6178|#E04A2F|#fff4e8|archivo|factory|box|none|6
-# 7
+# 8
 rubber-hose|1930s Rubber Hose Cartoon|#d9d6cf|#eae8e2|#1a1a1a|#161616|#57554f|#1a1a1a|#f2f0ea|deco|toon|toon|projector|14
 cel-anime-80s|80s Cel Anime|#170b33|#26124d|#7a35b0|#ffe9fb|#b9a2e0|#ff3fa4|#1b0630|barlow|synthwave|neon|vhs|0
 scifi-toon|Sci-Fi Sitcom Toon|#9fcfae|#c3e6cc|#1f2b3a|#1b2433|#3f5a55|#2a9d3a|#f4fff0|baloo|portal|toon|none|14
 midcentury-toon|Mid-century Cartoon|#f5e9d4|#fdf6e8|#3b4a52|#2d3338|#75685a|#e0542f|#fff3e2|slab|atomic|clean|paper|12
 comic-history|Comic History Cartoon|#b9cfd6|#F1E8D2|#2B2219|#2B2219|#5a5040|#C8463A|#fff3df|lilita|map|toon|paper|8
 manga-panels|Manga Panels|#F3F0E8|#ffffff|#121212|#121212|#595750|#F03C1E|#ffffff|cond|manga|ink|none|0
-# 8
+# 9
 pixel-rpg|16-bit Pixel RPG|#1d2348|#2a3570|#f0e6c8|#fff8e0|#aab2e0|#ffcf3f|#1d2348|pixel|tiles|pixel|none|0
 hd-2d|2.5D Pixel Art|#0f1630|#1a2348|#48599c|#ffeccb|#a3acd4|#ffa443|#1a0f05|cinzel|bokeh|glow|vignette|4
 microgame|Microgame Frenzy|#2A0F5C|#3d1a80|#FF2E88|#ffffff|#cdb3ff|#FFC928|#2A0F5C|titan|burst|toon|none|18
 game-show|Rhythm Game Show|#5b34c8|#6d46dc|#c9b4ff|#ffffff|#e0d4ff|#ffd43a|#3a1b96|titan|curtain|toon|none|18
-# 9
+# 10
 ascii-crt|CRT ASCII Terminal|#0a0700|#140e02|#6b4c0c|#ffc84a|#b98c2c|#ffc84a|#0a0700|crt|ascii|bracket|crt|0
 silent-film|1920s Silent Film|#15130f|#211e19|#8d8676|#efe9da|#aaa390|#efe9da|#15130f|playfair|titlecard|pencil|projector|0
 backrooms|Liminal Found Footage|#a8924e|#bda65f|#4D3D26|#1d1509|#43340f|#241b0c|#f2e6b4|inv|corridor|bracket|vhs|0
 scratch-film|Scratch Film|#050403|#14100c|#4b4034|#FFF4DC|#a89c84|#1FB39A|#050403|jost|filmscratch|gouge|projector|0
 double-exposure|Double Exposure|#0c1016|#171d26|#3f4b5a|#f4efe4|#a3adb8|#f2c88a|#12100c|light|exposure|glow|grain|0
-# 10
+# 11
 dark-keynote|Dark Tech Keynote|#08090d|#13151c|#2c303c|#f5f6fa|#8f95a5|#B7F34A|#10160a|inter|keynote|clean|none|14
 living-screencast|Mascot Screencast|#efe0d4|#fffaf6|#d5bfb0|#2b2320|#7d6b61|#d9694a|#fff7f2|inter|window|clean|none|12
 hologram-hud|Sci-fi Hologram HUD|#03141a|#062029|#1d6c7c|#bff6ff|#62aebb|#ffb54a|#1a0f00|hud|hud|bracket|scan|0
 desktop-flythrough|Tabletop App Flythrough|#E7E4F3|#FCFBFF|#CBC5E2|#1D1A2E|#6d6784|#6B4CE6|#ffffff|inter|desk|clean|none|16
 spreadsheet|Spreadsheet Film|#F1F0EB|#ffffff|#b9b7ae|#17120A|#615e55|#2A2F6C|#ffffff|inter|cells|box|none|0
 one-bit-dither|1-bit Dither|#16161A|#16161A|#E9E6D6|#E9E6D6|#E9E6D6|#E9E6D6|#16161A|pixel|dither|pixel|none|0
-# 11
+# 12
 circuit-board|Circuit Board|#05190F|#0a2a1a|#4AA977|#F2EEE1|#8fc5a8|#D9B25B|#05190F|pixel|circuit|glow|none|2
 firefly-pointillism|Firefly Pointillism|#060907|#0f1610|#3b4c30|#F5ECC6|#A6B279|#e3e56a|#11150a|patrick|fireflies|dots|none|10
 flow-field|Flow-field Wind Lines|#ECE0C4|#f5ecd6|#9E6828|#262C38|#705C3A|#C83A24|#fff2de|serif4|flow|pen|paper|0
 oscilloscope-math|Oscilloscope Math|#010402|#04120a|#1d5a33|#8DFFB0|#4fbd75|#4DFF88|#02120a|inter|scope|neon|scan|0
 neon-tubes|Neon Tubes|#0A1020|#121a30|#2d4270|#e9fbff|#8fb4c9|#FF3D9E|#1a0410|neon|neonwall|neon|none|14
-# 12
+# 13
 brick-toy|Brick Toy|#F2CD37|#fff1b0|#b98d0e|#1B2A34|#665a26|#C91A09|#ffffff|fredoka|studs|toon|none|8
 paper-popup|Paper Pop-up Book|#cfe3b0|#fff8e4|#8aa564|#4a3323|#7c654f|#d9472f|#fff6e6|lilita|hills|paperring|none|14
 tilt-shift|Tilt-Shift Miniature|#2b2a5c|#3b397a|#6c68b8|#fff0dc|#bdb8e8|#ff9a4d|#2a1608|overpass|blocks|glow|tilt|6
@@ -118,7 +124,7 @@ glass-product|Glass Product Render|#05070c|#10151f|#39465e|#f3f7ff|#93a1b8|#9ad8
 memphis-diorama|Memphis Diorama|#FFFCF6|#fff3d4|#25214A|#25214A|#675f8a|#ff5c9d|#25214A|fredoka|memphis|toon|none|14
 isometric-picture-book|Isometric People Scene|#F1E8D8|#faf4e8|#A7C2B2|#2A2E29|#5f6b5f|#D0573A|#fff4e6|serif4|isogrid|clean|paper|4
 crayon-world|Crayon World 3D|#bfe0f2|#f7fbf4|#6CB24A|#31402a|#55704a|#C8452F|#fff4ea|patrick|crayonhill|crayon|paper|14
-# 13
+# 14
 satellite-briefing|Satellite Briefing|#070B0E|#121a1f|#344048|#F2F5F6|#A1A7A9|#FFBE55|#14100a|cond|planet|bracket|none|0
 briefing-board|Engineering Briefing Board|#dcdad4|#f4f3ef|#8a8a86|#1d2126|#5d6064|#c8332a|#ffffff|archivo|board|marker|none|0
 lidar-survey|LiDAR Survey|#05080A|#0b1614|#1F3F35|#E2F3DC|#83C495|#FFB347|#140c02|cond|lidar|bracket|none|0
@@ -127,7 +133,7 @@ archive-lighttable|Archive Light Table|#F7F9FB|#ffffff|#15171A|#15171A|#5c636b|#
 security-xray|Security X-ray|#080F1A|#0f1b2d|#27466e|#e6f2ff|#86a9cf|#ff9a2e|#160b00|inter|xray|bracket|scan|4
 dark-documentary|Radar Sweep Documentary|#080a0d|#12161b|#3B3F44|#EEF2F6|#96A2B0|#F2C48D|#14100a|inter|radar|clean|grain|0
 thermal-camera|Thermal Camera|#120554|#25086e|#991294|#FFFADB|#f0a0b8|#FFBF21|#2a0530|inter|thermal|bracket|none|0
-# 14
+# 15
 dataviz|Data Storytelling|#fbf9f4|#ffffff|#cfcabd|#23211d|#6f6b62|#b8322a|#ffffff|serif4|plotpaper|clean|none|0
 white-model|Projection-Mapped Model|#1a1714|#2b2622|#6b5d50|#F3F3F1|#b8ab9e|#7aa8ff|#0c1020|light|whitecity|clean|vignette|2
 data-physical|Data Physicalization|#d9cfc2|#efe8de|#8a7a66|#1C1D20|#6a6054|#D4521C|#fff4ea|inter|woodtable|clean|none|10
@@ -147,7 +153,7 @@ const grid = (g, st, c, w = 1, ox = 0) => { g.fillStyle = c; for (let x = ox; x 
 const hill = (g, y, amp, sd, c, st = 24) => { const P = [[0, H]]; for (let x = 0; x <= W; x += st) P.push([x, y - amp * (noise(x / 260 + sd) + .4 * noise(x / 70 + sd * 3) - .5)]); P.push([W, H]); poly(g, P, c); };
 const wob = (g, x0, y0, x1, y1, c, w, sd, j = 2) => { const P = [], n = Math.max(3, Math.hypot(x1 - x0, y1 - y0) / 40 | 0); for (let i = 0; i <= n; i++) P.push([x0 + (x1 - x0) * i / n + (rnd(sd + i) - .5) * j, y0 + (y1 - y0) * i / n + (rnd(sd + i + .5) - .5) * j]); line(g, P, c, w); };
 const B = {
-  plain() { }, film(g, y) { glow(g, 1500, 200, 900, y.accent, .07); glow(g, 200, 1000, 800, y.sec, .08); },
+  plain() { }, sheen(g, y) { const k = g.createLinearGradient(0, 0, W, H); k.addColorStop(0, mix(y.bg, lum(y.bg) > .5 ? '#ffffff' : y.accent, lum(y.bg) > .5 ? .6 : .07)); k.addColorStop(.55, y.bg); k.addColorStop(1, mix(y.bg, '#000000', lum(y.bg) > .5 ? .035 : .28)); g.fillStyle = k; g.fillRect(0, 0, W, H); }, film(g, y) { glow(g, 1500, 200, 900, y.accent, .07); glow(g, 200, 1000, 800, y.sec, .08); },
   newsprint(g, y) { fibres(g, 30000, '#3c3223', '#fffcf0'); const f = g.createLinearGradient(0, 515, 0, 585); f.addColorStop(0, 'rgba(70,60,45,0)'); f.addColorStop(.48, 'rgba(70,60,45,.10)'); f.addColorStop(.5, 'rgba(255,250,235,.22)'); f.addColorStop(1, 'rgba(255,250,235,0)'); g.fillStyle = f; g.fillRect(0, 515, W, 70); g.fillStyle = y.text; g.fillRect(60, 28, 1800, 4); g.fillRect(60, 35, 1800, 1.5); g.fillRect(60, 1046, 1800, 1.5); g.fillRect(60, 1050, 1800, 4); },
   split(g, y) { g.fillStyle = mix(y.bg, '#ffffff', .03); g.fillRect(0, 0, 935, H); g.fillStyle = y.line; g.fillRect(935, 0, 2, H); g.fillRect(0, 530, W, 2); },
   skyline(g, y) { grad(g, [0, '#2b211b'], [.55, '#5a3a24'], [.75, '#1b1512'], [1, '#0d0b09']); for (let r = 0; r < 3; r++) { g.fillStyle = ['#3a2a20', '#241b16', '#14100d'][r]; for (let x = -20; x < W; x += 46 + r * 12) { const h = 120 + rnd(x + r * 99) * (330 - r * 60); g.fillRect(x, H - h - (2 - r) * 120, 42 + r * 12, H); } } g.fillStyle = a_(y.accent, .35); for (let i = 0; i < 260; i++) g.fillRect(rnd(i) * W, 620 + rnd(i + .3) * 440, 3, 4); g.fillStyle = 'rgba(13,11,9,.62)'; g.fillRect(0, 0, W, H); },
@@ -247,6 +253,7 @@ const B = {
 const arc = (g, x, y, rx, ry, u, j = 0, s = 0, o = 1) => { g.beginPath(); const N = 70; for (let i = 0; i <= N * Math.min(1, u); i++) { const k = i / N * o, th = -2.1 + k * T2, q = 1 + j * (noise(i * .21 + s) - .5), px = x + Math.cos(th) * rx * q, py = y + Math.sin(th) * ry * q; i ? g.lineTo(px, py) : g.moveTo(px, py); } };
 const boxy = (g, x, y, rx, ry, u) => { const P = [[x - rx, y - ry], [x + rx, y - ry], [x + rx, y + ry], [x - rx, y + ry], [x - rx, y - ry]]; g.beginPath(); let left = u * 4; g.moveTo(...P[0]); for (let i = 0; i < 4 && left > 0; i++, left--) { const k = Math.min(1, left); g.lineTo(P[i][0] + (P[i + 1][0] - P[i][0]) * k, P[i][1] + (P[i + 1][1] - P[i][1]) * k); } };
 const RING = {
+  card(g, x, y, a, b, u, Y) { const k = 1 - (1 - u) ** 2, w = a * 2 + 18, h = b * 2 + 4; g.beginPath(); g.roundRect(x - w / 2, y - h / 2, w, h, 14); g.globalAlpha = .16 * k; g.fillStyle = Y.accent; g.fill(); g.globalAlpha = k; g.strokeStyle = Y.accent; g.lineWidth = 4; g.stroke(); },
   clean(g, x, y, a, b, u, Y) { g.strokeStyle = Y.accent; g.lineWidth = 4; g.beginPath(); g.ellipse(x, y, a, b, 0, -1.92, -1.92 + T2 * u); g.stroke(); },
   pencil(g, x, y, a, b, u, Y) { g.strokeStyle = Y.accent === Y.text ? '#0e0c0a' : Y.accent; if (lum(Y.bg) < .2) g.strokeStyle = Y.accent; g.lineWidth = 5; g.lineCap = 'round'; arc(g, x, y, a * 1.08, b * 1.06, u, .05, x, 1.07); g.stroke(); },
   sketch(g, x, y, a, b, u, Y) { g.strokeStyle = Y.accent; g.lineWidth = 2.6; for (const k of [0, 1]) { arc(g, x, y, a * (1 + k * .05), b * (1 + k * .07), u, .08, x + k * 30, 1.04); g.stroke(); } },
@@ -274,6 +281,7 @@ const RING = {
   pen(g, x, y, a, b, u, Y) { g.strokeStyle = Y.accent; g.lineWidth = 2.4; for (let k = 0; k < 3; k++) { g.beginPath(); g.ellipse(x, y, a - k * 4, b - k * 4, 0, -1.92, -1.92 + T2 * Math.max(0, Math.min(1, u * 1.4 - k * .2))); g.stroke(); } },
   ink(g, x, y, a, b, u, Y) { RING.brush(g, x, y, a, b, u, Y); },
 };
+export const ringWith = (Y, g, x, y, a, b, u) => { g.save(); RING[Y.ringKind](g, x, y, a, b, u, Y); g.restore(); };
 // ================= finish over the whole picture =================
 let tileN = null, vig = null, vigS = null, scan = null;
 const makeVig = a => { const c = new OffscreenCanvas(W, H), v = c.getContext('2d'), r = v.createRadialGradient(960, 520, 560, 960, 520, 1180); r.addColorStop(0, 'rgba(8,6,4,0)'); r.addColorStop(1, `rgba(8,6,4,${a})`); v.fillStyle = r; v.fillRect(0, 0, W, H); return c; };
@@ -288,8 +296,9 @@ const FIN = {
 const CALM = new Set('blocks whitecity transit sticks dither hills inkhills crayonhill lidar lantern oneline pips soil sketchcity popdots slab factory waves'.split(' ')); // busy below the neck: keep the writing clear
 const JIT = { projector: 2.2, vhs: 1.2 };
 export const STYLES = {}; export const GROUPS = CATS.map(name => ({ name, ids: [] }));
-{ let cat = 0; for (const l of TABLE.trim().split('\n')) { if (l[0] === '#') { cat = +l.slice(2); continue; } const [id, name, bg, panel, line_, text, sec, accent, aInk, fk, bk, rk, fin, rad] = l.split('|'); if (!rad) throw Error('row ' + id); const dark = lum(bg) < .25, F = FONTS[fk].map(x => { const [f, w] = x.split(':'); return [w, `"${f}"`]; });
-    const Y = { id, name, cat, bg, panel, line: line_, text, sec, accent, accentInk: aInk, tick: mix(sec, bg, .45), on: mix(panel, accent, accent === text ? .10 : .14), note: accent === text ? mix(text, bg, .28) : text, noteInk: dark ? bg : mix('#ffffff', bg, .2), hole: panel, flash: dark ? '255,255,255' : '255,250,238', display: F[0], ui: F[1], mono: F[2], monoB: F[3], fonts: [...new Set(FONTS[fk])], radius: +rad, rootBox: accent === text, strong: line_ === text, backdrop: bk, ringKind: rk, finish: fin };
+{ let cat = 0; for (const l of TABLE.trim().split('\n')) { if (l[0] === '#') { cat = +l.slice(2); continue; } const [id, name, bg, panel, line_, text, sec0, accent, aInk, fk, bk, rk, fin, rad] = l.split('|'); if (!rad) throw Error('row ' + id); let sec_ = sec0; const dark = lum(bg) < .25, F = FONTS[fk].map(x => { const [f, w] = x.split(':'); return [w, `"${f}"`]; });
+    for (let k = 0; k < 12 && Math.min(contrast(sec_, bg), contrast(sec_, panel)) < 8.5; k++) sec_ = mix(sec_, text, .16); // small print must be easy to read
+    const Y = { id, name, cat, bg, panel, line: line_, text, sec: sec_, accent, accentInk: aInk, tick: mix(sec_, bg, .45), on: mix(panel, accent, accent === text ? .10 : .14), note: accent === text ? mix(text, bg, .28) : text, noteInk: dark ? bg : mix('#ffffff', bg, .2), hole: panel, flash: dark ? '255,255,255' : '255,250,238', display: F[0], ui: F[1], mono: F[2], monoB: F[3], fonts: [...new Set(FONTS[fk])], radius: +rad, rootBox: accent === text, strong: line_ === text, backdrop: bk, ringKind: rk, finish: fin };
     if (id === 'visual-investigation') Y.on = '#1c1e22'; if (id === 'one-bit-dither') Y.tick = '#E9E6D6'; if (id === 'glass-product') Y.backdrop = 'glassy';
     Y.back = (g, T) => { Y._bg ??= (() => { const c = new OffscreenCanvas(W, H), q = c.getContext('2d'); q.fillStyle = bg; q.fillRect(0, 0, W, H); B[Y.backdrop](q, Y); if (CALM.has(Y.backdrop)) { const k = q.createLinearGradient(0, 0, 0, H); for (const [p, a] of [[0, 0], [.5, .25], [.72, .72], [.945, .78], [.985, 0]]) k.addColorStop(p, a_(bg, a)); q.fillStyle = k; q.fillRect(0, 0, W, H); } return c; })(); const j = JIT[fin]; if (j) { g.drawImage(Y._bg, 0, 0, W, H, -4 + (noise(T * 5) - .5) * j, -3 + (noise(T * 5 + 90) - .5) * j, W + 8, H + 6); } else g.drawImage(Y._bg, 0, 0); };
     Y.ring = (g, x, y, a, b, u) => { g.save(); RING[rk](g, x, y, a, b, u, Y); g.restore(); }; Y.post = (g, T, f) => FIN[fin](g, T, f); STYLES[id] = Y; GROUPS[cat].ids.push(id); } }
