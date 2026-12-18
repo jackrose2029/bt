@@ -219,6 +219,8 @@ const make = { scales: [SC, scaleLesson, scaleBuild], intervals: [IV, intervalLe
 export const rows = id => memo[id] ??= Array.from({ length: make[id][0].length * 25 }, (_, i) => make[id][1](i));
 const KIND = { scales: 'Scale lesson', intervals: 'Interval lesson', chords: 'Chord lesson', patterns: 'Melodic pattern' };
 export const label = x => `${KIND[x.set]} ${String(x.n).padStart(3, '0')} - ${x.name}`;
+/** the same lesson in another key: every fret is worked out again */
+export const inKey = (x, n) => { if (!n) return x; const pc = (x.pc + n + 24) % 12, key = KEYS[x.minor ? 'minor' : 'major'][pc], re = new RegExp('\\b' + x.key.replace('#', '#') + '(?=[ :]|$)'); return { ...x, pc, key, name: x.name.replace(new RegExp(x.key + '(?![a-z#b])'), key) }; };
 export const build = x => make[x.set][2](x);
 /** brief: only the demonstration, for the long overview videos */
 export function song(x, brief = false) {

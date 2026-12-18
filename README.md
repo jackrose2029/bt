@@ -18,6 +18,8 @@ There is nothing to build or install. To try it on your own computer, run `pytho
   - 500 more songs: 50 each of rock, pop, funk, soul and R&B, reggae and ska, country, metal, Latin, lo-fi and folk.
   - 2,000 guitar lessons: 500 each on scales, melodic patterns, intervals and chords. Each has a guitar that shows the notes, then your turn over the band.
   - 110 Christmas tracks and 40 Chopin demos.
+- **Studio**: write your own songs on a timeline. Sections run across, instruments down. Place chords in bars from a palette or by typing, switch instruments on and off in each section, draw a melody on a piano roll, and pick from 78 bands. Any library progression can be opened there and changed.
+- **Transpose**: one song or every song, by half steps or all into the same key. Library songs and lessons get fresh guitar shapes in the new key.
 - **Import** `.mid .midi .gp3 .gp4 .gp5 .gpx .gp`: single files, many files, a folder or a `.zip`. A Guitar Pro file and a MIDI file with the same name become one song.
 - **Your own recording as the soundtrack**: an MP3 with the same name is attached by itself, or add one under Sound. It is lined up with the notes, even when it plays at another tempo.
 - **Look**: four polished looks and 99 styled ones.
@@ -26,7 +28,7 @@ There is nothing to build or install. To try it on your own computer, run `pytho
 - **Sound**: real recorded instruments, practice speed, which instruments you hear, a mixer, and the MIDI Polish effects from EasyMix Studio.
 - **Song**: title, key, scale and every chord can be corrected. Library songs can be saved as MIDI files.
 - **Export**: MP4. By default the app tests the computer and picks the sharpest picture, up to 1080p, that it can finish in about 5 minutes per video. Or choose 720p, 1080p or 1440p at 24, 30 or 60 frames per second yourself. Whole songs, the first 5 minutes, one section, every section, or all checked songs in one go.
-- **Reset all**, at the top, puts every setting back and empties the song list.
+- **Reset all**, at the top, puts every setting back and empties the song list. Songs written in the Studio stay under My songs in the Library.
 
 Keys: space plays and pauses, left and right arrows jump 5 seconds, Home goes to the start, F is full screen.
 
@@ -37,7 +39,7 @@ Use a current Chrome or Edge on a computer for the quickest exports. They can al
 - `js/styles.js`: every look is one row in a table (colours, typefaces, backdrop, chord ring, finish).
 - `js/panels.js`: the panels and the default layout.
 - `js/polish.js`: the sound effects and recipes.
-- `js/charts.js`: the progressions and songs. `js/lessons.js`: the lessons. `js/carols.js`: the Christmas tunes. `js/compose.js`: the band that plays them all.
+- `js/charts.js`: the progressions and songs. `js/lessons.js`: the lessons. `js/carols.js`: the Christmas tunes. `js/compose.js`: the band that plays them all. `js/studio.js`: the Studio.
 - `examples/`: the Chopin demos and the open-source Christmas MIDI files.
 
 Thumbnails in `thumbs/` are pictures of the looks and do not update by themselves.

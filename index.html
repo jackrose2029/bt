@@ -13,7 +13,7 @@
 <header>
   <h1>Play-Along Studio</h1>
   <div class="acts">
-    <button id="bFiles" class="pri">Add files</button><button id="bFolder">Add a folder</button><button id="bEx">Library</button><button id="bWide" aria-pressed="false">Bigger picture</button><button id="bReset" title="Puts every setting back and empties the song list">Reset all</button>
+    <button id="bFiles" class="pri">Add files</button><button id="bFolder">Add a folder</button><button id="bEx">Library</button><button id="bDaw">Studio</button><button id="bWide" aria-pressed="false">Bigger picture</button><button id="bReset" title="Puts every setting back and empties the song list. Songs you wrote in the Studio stay in the Library.">Reset all</button>
   </div>
   <input type="file" id="fFiles" multiple hidden accept=".gp3,.gp4,.gp5,.gpx,.gp,.mid,.midi,.kar,.mp3,.wav,.m4a,.ogg,.flac,.zip,.txt"><input type="file" id="fFolder" webkitdirectory multiple hidden><input type="file" id="fAudio" hidden accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac"><input type="file" id="fLayout" hidden accept=".json">
 </header>
@@ -43,6 +43,7 @@
   </section>
 </main>
 <dialog id="dEx"><form method="dialog"><div class="sh"><h2>Library</h2><button value="x">Close</button></div><div id="libSets" class="chips"></div><div class="row"><input type="search" id="libQ" placeholder="Search by name, key, style or scale" aria-label="Search the library"><select id="libTag" aria-label="Style or subject"></select><select id="libLevel" aria-label="Level or kind"></select></div><ul id="exList"></ul><div class="row"><button type="button" id="exAll"></button><span id="exCount" class="dim"></span></div></form></dialog>
+<dialog id="dDaw"><div class="dbar"><h2>Studio</h2><button type="button" id="dPlay" class="pri">Play</button><button type="button" id="dLoop" aria-pressed="false">Play this section only</button><button type="button" id="dUndo">Undo</button><select id="dMine" aria-label="My songs"></select><button type="button" id="dNew">New song</button><button type="button" id="dDel">Delete song</button><span class="grow"></span><button type="button" id="dVideo">See it as a video</button><button type="button" id="dClose">Close</button></div><div id="daw"></div></dialog>
 <dialog id="dJob"><h2 id="jT">Making your video</h2><p id="jN"></p><canvas id="jC" width="640" height="360"></canvas><progress id="jP" max="1" value="0"></progress><p id="jS" class="dim"></p><ul id="jL"></ul><div class="row"><button id="jX">Cancel</button></div></dialog>
 <div id="hover" hidden>Drop to add</div>
 <noscript>This page needs JavaScript.</noscript>

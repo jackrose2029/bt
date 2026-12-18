@@ -61,14 +61,17 @@ function makeBar(i, t0, t1, num, den, ck, section) { const p = pulses(num, den),
 
 // ---- Guitar Pro (.gp3 .gp4 .gp5 .gpx .gp) ----
 const retime = (tempos, o) => !o ? tempos : o.steady ? [[0, o.steady]] : tempos.map(([k, b]) => [k, b * o.scale]);
-export function readGuitarPro(bytes, name, human = 0, tempo = null) {
+/** the same chord some semitones away, spelled to suit the new key */
+export function moveChord(name, n, key) { if (!n) return name; const NM = key ? namesIn(key) : NAMES.mix; return name.replace(/^[A-G][b#]?|(?<=\/)[A-G][b#]?$/g, r => NM[((pcOf(r) + n) % 12 + 12) % 12]); }
+export const moveKey = (k, n) => ({ pc: ((k.pc + n) % 12 + 12) % 12, minor: k.minor });
+export function readGuitarPro(bytes, name, human = 0, tempo = null, tr = 0) {
   const hum = humanizer(human);
-  const settings = new at.Settings(); const score = at.importer.ScoreLoader.loadScoreFromBytes(bytes, settings);
+  const tr_ = tr, settings = new at.Settings(); const score = at.importer.ScoreLoader.loadScoreFromBytes(bytes, settings);
   const mf = new at.MidiFileX(); let cur = null; const tempos = [], caught = score.tracks.map(() => []), open = new Map();
   class H extends at.MidiHandler {
     addTempo(k, b) { tempos.push([k + this.tickShift, b]); super.addTempo(k, tempo ? tempo.steady || b * tempo.scale : b); }
-    addNote(tr, st, len, key, vel, ch) { const n = { k: st + this.tickShift, l: len, p: key, v: vel / 127, n: cur, b: null }; caught[tr]?.push(n); open.set(tr + ':' + key, n); const pc_ = score.tracks[tr]?.staves.some(x => x.isPercussion), bent = cur && (cur.hasBend || cur.beat?.hasWhammyBar || cur.beat?.graceType); const z = hum(st, len, vel, pc_ || bent, QT * (tempos.at(-1)?.[1] || 120) / 60); super.addNote(tr, z[0], z[1], key, z[2], ch); }
-    addNoteBend(tr, k, ch, key, val) { const n = open.get(tr + ':' + key); const semi = (val - 8192) / 8192 * 12; if (n && (n.b || Math.abs(semi) > .02)) (n.b ??= []).push([k + this.tickShift, semi]); super.addNoteBend(tr, k, ch, key, val); }
+    addNote(tr, st, len, key, vel, ch) { if (tr_ && !score.tracks[tr]?.staves.some(x => x.isPercussion)) key = Math.max(0, Math.min(127, key + tr_)); const n = { k: st + this.tickShift, l: len, p: key, v: vel / 127, n: cur, b: null }; caught[tr]?.push(n); open.set(tr + ':' + key, n); const pc_ = score.tracks[tr]?.staves.some(x => x.isPercussion), bent = cur && (cur.hasBend || cur.beat?.hasWhammyBar || cur.beat?.graceType); const z = hum(st, len, vel, pc_ || bent, QT * (tempos.at(-1)?.[1] || 120) / 60); super.addNote(tr, z[0], z[1], key, z[2], ch); }
+    addNoteBend(tr, k, ch, key, val) { if (tr_ && !score.tracks[tr]?.staves.some(x => x.isPercussion)) key += tr_; const n = open.get(tr + ':' + key); const semi = (val - 8192) / 8192 * 12; if (n && (n.b || Math.abs(semi) > .02)) (n.b ??= []).push([k + this.tickShift, semi]); super.addNoteBend(tr, k, ch, key, val); }
   }
   class G extends at.MidiGen { _generateNote(note, ...r) { cur = note; super._generateNote(note, ...r); } }
   const g = new G(score, settings, new H(mf)); g.generate(); const firstBpm = tempos[0]?.[1] || 120;
@@ -76,20 +79,20 @@ export function readGuitarPro(bytes, name, human = 0, tempo = null) {
   const seen = {};
   L.forEach((m, i) => { const mb = m.masterBar; if (mb.section || !i) { let nm = (mb.section?.text || mb.section?.marker || '').trim(); if (nm || !i) { sections.push({ name: nm || 'Start', bar0: i }); sec++; } } bars.push(makeBar(i, m.start + (i ? shift : 0), m.end + shift, mb.timeSignatureNumerator, mb.timeSignatureDenominator, ck, sec)); bars[i].src = mb.index; });
   const tracks = score.tracks.map((t, i) => {
-    const st = t.staves.find(x => x.isPercussion || x.tuning.length) || t.staves[0], perc = t.staves.some(x => x.isPercussion), cap = st.capo || 0, strs = !perc && st.tuning.length ? st.tuning.slice() : null, prog = t.playbackInfo.program;
-    const notes = caught[i].map(x => { const o = { t: ck.sec(x.k), e: ck.sec(x.k + x.l), p: x.p, v: x.v }; const n = x.n; if (strs && n && n.string >= 1) { o.s = strs.length - n.string; o.f = n.fret; const S = n.beat.voice.bar.staff; if (S.tuning.length === strs.length) { /* same staff */ } } if (n?.isDead) o.x = 1; if (n?.isPalmMute) o.pm = 1; if (n?.harmonicType) o.h = 1; if (x.b) o.b = x.b.map(([k, s]) => [ck.sec(k), s]); return o; }).filter(o => o.e > o.t).sort((a, b) => a.t - b.t);
+    const st = t.staves.find(x => x.isPercussion || x.tuning.length) || t.staves[0], perc = t.staves.some(x => x.isPercussion), cap = st.capo || 0, str0 = !perc && st.tuning.length ? st.tuning.slice() : null, FR = str0 && tr ? st.bars.flatMap(b => b.voices.flatMap(v => v.beats.flatMap(b => b.notes.map(n => n.fret)))) : [], shiftF = tr && FR.length && FR.every(f => f + tr >= 0 && f + tr <= 24) ? tr : 0, strs = str0 && tr && !shiftF ? str0.map(p => p + tr) : str0, prog = t.playbackInfo.program;
+    const notes = caught[i].map(x => { const o = { t: ck.sec(x.k), e: ck.sec(x.k + x.l), p: x.p, v: x.v }; const n = x.n; if (strs && n && n.string >= 1) { o.s = strs.length - n.string; o.f = n.fret + shiftF; const S = n.beat.voice.bar.staff; if (S.tuning.length === strs.length) { /* same staff */ } } if (n?.isDead) o.x = 1; if (n?.isPalmMute) o.pm = 1; if (n?.harmonicType) o.h = 1; if (x.b) o.b = x.b.map(([k, s]) => [ck.sec(k), s]); return o; }).filter(o => o.e > o.t).sort((a, b) => a.t - b.t);
     // a keyboard or pad written as tab still reads better on a keyboard
     const keysy = !perc && (prog < 24 || (prog >= 46 && prog < 104 && prog !== 105) || prog > 111); const kind = kindOf(perc, prog, strs && !keysy);
     return { i, name: (t.name || '').trim() || GM[prog], program: prog, kind, tuning: strs, capo: cap, ch: [...new Set([t.playbackInfo.primaryChannel, t.playbackInfo.secondaryChannel])], vol: t.playbackInfo.volume / 16, notes };
   }).filter(t => t.notes.length);
   // chord names written above the staff
   const named = []; const bySrc = new Map(); bars.forEach(b => { if (!bySrc.has(b.src)) bySrc.set(b.src, []); bySrc.get(b.src).push(b); });
-  for (const t of score.tracks) for (const S of t.staves) for (const br of S.bars) for (const v of br.voices) for (const be of v.beats) { const nm = be.chord?.name || (be.text && isChord(be.text) ? be.text : null); if (nm && rootOf(nm)[0]) for (const b of bySrc.get(br.index) || []) named.push([ck.sec(b.k0 + be.playbackStart), nm.trim()]); }
+  for (const t of score.tracks) for (const S of t.staves) for (const br of S.bars) for (const v of br.voices) for (const be of v.beats) { const nm = be.chord?.name || (be.text && isChord(be.text) ? be.text : null); if (nm && rootOf(nm)[0]) for (const b of bySrc.get(br.index) || []) named.push([ck.sec(b.k0 + be.playbackStart), moveChord(nm.trim(), tr)]); }
   return finish({ name, title: score.title?.trim() || name.replace(/\.\w+$/, ''), artist: score.artist?.trim() || '', type: 'Guitar Pro', bars, sections, tracks, midi: mf, named, firstBpm, keyHint: null });
 }
 
 // ---- MIDI (.mid .midi) ----
-export function readMidi(bytes, name, human = 0, tempo = null) {
+export function readMidi(bytes, name, human = 0, tempo = null, tr = 0) {
   const hum = humanizer(human);
   const d = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength); let p = 0; const str = n => { let s = ''; for (let i = 0; i < n; i++) s += String.fromCharCode(bytes[p + i]); p += n; return s; };
   if (str(4) !== 'MThd') throw Error('This is not a MIDI file.'); const hl = d.getUint32(p); p += 4; const fmt = d.getUint16(p), nt = d.getUint16(p + 2), div = d.getUint16(p + 4); p += hl; if (div & 0x8000) throw Error('SMPTE-timed MIDI files are not supported.');
@@ -101,7 +104,7 @@ export function readMidi(bytes, name, human = 0, tempo = null) {
       k += vl(); let s = bytes[p]; if (s & 128) p++; else s = run;
       if (s === 0xff) { const ty = bytes[p++], l = vl(); const a = p; if (ty === 0x51) tempos.push([K(k), 6e7 / (bytes[p] << 16 | bytes[p + 1] << 8 | bytes[p + 2])]); else if (ty === 0x58) sigs.push([K(k), bytes[p], 2 ** bytes[p + 1]]); else if (ty === 0x59) key = [(bytes[p] << 24 >> 24), bytes[p + 1]]; else if (ty >= 1 && ty <= 7) { const tx = new TextDecoder().decode(bytes.subarray(p, p + l)).trim(); if (ty === 3) T.name ||= tx; else if (tx) (ty === 6 || ty === 7 ? marks : texts).push([K(k), tx]); } p = a + l; if (ty === 0x2f) break; continue; }
       if (s === 0xf0 || s === 0xf7) { const l = vl(); p += l; continue; }
-      run = s; const c = s & 15, hi = s >> 4, a = bytes[p++], b = hi === 12 || hi === 13 ? 0 : bytes[p++]; T.ev.push([K(k), hi, c, a, b]);
+      run = s; const c = s & 15, hi = s >> 4; let a = bytes[p++]; if (tr && c !== 9 && (hi === 8 || hi === 9 || hi === 10)) a = Math.max(0, Math.min(127, a + tr)); const b = hi === 12 || hi === 13 ? 0 : bytes[p++]; T.ev.push([K(k), hi, c, a, b]);
     }
     p = end; raw.push(T);
   }
@@ -123,7 +126,8 @@ export function readMidi(bytes, name, human = 0, tempo = null) {
   if (!tracks.length) throw Error('This MIDI file has no notes.');
   const bars = []; let k = 0, si = 0; const secM = marks.length ? marks : texts.filter(([, s]) => /^(intro|verse|chorus|bridge|solo|outro|end|pre|head|section|part|interlude|break|coda|[A-H]\d?)\b/i.test(s)); const used = secM.filter(([, s]) => !isChord(s) || /^[A-G]$/.test(s) && secM.every(([, z]) => z.length < 3)); let mi = 0; const sections = [];
   while (k < last - 1 && bars.length < 2e4) { while (si + 1 < sigs.length && sigs[si + 1][0] <= k) si++; const [, a, b] = sigs[si]; let e = k + a * QT * 4 / b; if (si + 1 < sigs.length && sigs[si + 1][0] < e) e = sigs[si + 1][0]; while (mi < used.length && used[mi][0] < k + (e - k) / 2) { if (sections.length && sections.at(-1).bar0 === bars.length) sections.pop(); sections.push({ name: used[mi][1], bar0: bars.length }); mi++; } if (!bars.length && !sections.length) sections.push({ name: 'Start', bar0: 0 }); bars.push(makeBar(bars.length, k, e, a, b, ck, sections.length - 1)); k = e; }
-  const named = [...marks, ...texts].filter(([, s]) => isChord(s) && s.length > 0 && !used.some(u => u[1] === s)).map(([k, s]) => [ck.sec(k), s]);
+  const named = [...marks, ...texts].filter(([, s]) => isChord(s) && s.length > 0 && !used.some(u => u[1] === s)).map(([k, s]) => [ck.sec(k), moveChord(s, tr)]);
+  if (tr && key) { const M = [0, -5, 2, -3, 4, -1, 6, 1, -4, 3, -2, 5], pc = ((key[0] * 7 + tr) % 12 + 12) % 12; key = [M[pc], key[1]]; }
   return finish({ name, title: (fmt === 1 && raw[0] && !raw[0].ev.some(e => e[1] === 9) && raw[0].name.length > 2 ? raw[0].name : '') || name.replace(/\.\w+$/, ''), artist: '', type: 'MIDI', bars, sections, tracks, midi: mf, named, firstBpm, keyHint: key });
 }
 
@@ -177,10 +181,10 @@ function finish(s) {
   return s;
 }
 export const redetect = s => { s.chords = detect(s); };
-export function applySheet(song, sheet) { // sheet: {section base name: [bar, ...]}
-  const out = []; let hit = 0; for (const x of song.sections) { const c = sheet[x.name] || sheet[x.name.replace(/\s*\d+$/, '')]; for (let b = x.bar0; b < x.bar1; b++) { const j = b - x.bar0; let cell = c?.[j]; if (cell === undefined && c && sheet.End && j >= c.length) cell = sheet.End[j - c.length]; const br = song.bars[b]; if (!cell) { const d = song.chords.filter(q => q.bar === b); out.push(...d); continue; } hit++; const L = cell.split(/\s+/); L.forEach((n, z) => { const at_ = z => z === 0 ? br.t : br.beats[Math.round(z * br.beats.length / L.length)] ?? br.t + (br.e - br.t) * z / L.length; out.push({ t: at_(z), e: z + 1 < L.length ? at_(z + 1) : br.e, name: n, bar: b, part: z, parts: L.length }); }); } }
+export function applySheet(song, sheet, tr = 0) { // sheet: {section base name: [bar, ...]}
+  const out = []; let hit = 0; for (const x of song.sections) { const c = sheet[x.name] || sheet[x.name.replace(/\s*\d+$/, '')]; for (let b = x.bar0; b < x.bar1; b++) { const j = b - x.bar0; let cell = c?.[j]; if (cell === undefined && c && sheet.End && j >= c.length) cell = sheet.End[j - c.length]; const br = song.bars[b]; if (!cell) { const d = song.chords.filter(q => q.bar === b); out.push(...d); continue; } hit++; const L = cell.split(/\s+/).map(c => moveChord(c, tr, song.key)); L.forEach((n, z) => { const at_ = z => z === 0 ? br.t : br.beats[Math.round(z * br.beats.length / L.length)] ?? br.t + (br.e - br.t) * z / L.length; out.push({ t: at_(z), e: z + 1 < L.length ? at_(z + 1) : br.e, name: n, bar: b, part: z, parts: L.length }); }); } }
   if (hit > song.bars.length * .5) { song.chords = out; song.written = true; return true; } return false;
 }
 /** A pack's "Song Sheet.txt": song number -> chords per section. */
 export function readSheet(txt) { const R = {}; for (const blk of txt.split(/\r?\n(?=\d{1,4}\. )/)) { const m = /^(\d{1,4})\. (.+)/.exec(blk); if (!m) continue; const S = {}; let cur = null; for (const l of blk.split(/\r?\n/)) { const q = /^\s{4,}([^|\s][^|]*?)?\s*\|(.+)/.exec(l); if (!q) continue; if (q[1]) { cur = q[1].trim(); S[cur] = []; } if (cur) S[cur].push(...q[2].split('|').map(x => x.trim()).filter(Boolean)); } if (Object.keys(S).length) R[+m[1]] = S; } return R; }
-export function readAny(bytes, name, human = 0, tempo = null) { const h = String.fromCharCode(...bytes.subarray(0, 4)); return h === 'MThd' ? readMidi(bytes, name, human, tempo) : readGuitarPro(bytes, name, human, tempo); }
+export function readAny(bytes, name, human = 0, tempo = null, tr = 0) { const h = String.fromCharCode(...bytes.subarray(0, 4)); return h === 'MThd' ? readMidi(bytes, name, human, tempo, tr) : readGuitarPro(bytes, name, human, tempo, tr); }
